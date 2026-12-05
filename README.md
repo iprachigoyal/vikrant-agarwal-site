@@ -16,16 +16,16 @@ npm run preview  # serve the build locally
 Everything about Vikrant lives in `src/data/site.ts`: name, role, headline, stats, bio, principles, social links, contact details and the footer disclaimer. Replace each `[BRACKETED]` value with the real one.
 
 - **Social links**: set `url` on each entry. A tile with an empty `url` renders without a link.
-- **Photo**: the site uses one photo, in the hero. It is `heroImage` in `site.ts`, a free Unsplash photo served from Unsplash's CDN. To use your own, put the file in `public/images/` and set the id to its path (for example `/images/desk.jpg`).
+- **Scroll opening**: the pinned chart at the top of the About page is an image sequence in `public/media/chart-frames/`, set in `site.ts` under `story`. The text over it is the headline, intro and the four `principles`. `FLOW_PROMPTS.md` explains how to swap in a new clip.
 - **Accent colour**: change `--accent` in `src/index.css`.
 
 ## Video clips
 
-The site can show short silent clips in four spots. `FLOW_PROMPTS.md` has the Google Flow prompts, the export step and the settings to switch each one on. Files go in `public/media/`.
+Besides the scroll opening, the site can show short silent clips in two spots (About and the call-to-action). `FLOW_PROMPTS.md` has the Google Flow prompts, the export step and the settings to switch each one on. Files go in `public/media/`.
 
 ## Motion
 
-All animation is CSS, in the "Motion" block at the end of `src/index.css`: hero entrance, scroll reveal, the trade diagram drawing itself, hover touches and a reading-progress line. To make an element rise in on scroll, add `data-reveal` to it; put `stagger` on the parent to sequence its children. Everything is switched off for visitors who have "reduce motion" turned on.
+The opening is scroll-driven: `ScrollStory` pins the stage and uses scroll position to pick the chart frame and the text panel. The rest is CSS, in the "Motion" block at the end of `src/index.css`: intro entrance, scroll reveal, hover touches and a reading-progress line. To make an element rise in on scroll, add `data-reveal` to it; put `stagger` on the parent to sequence its children. Everything is switched off for visitors who have "reduce motion" turned on.
 
 ## Contact form
 
@@ -44,8 +44,8 @@ The form then POSTs `{ name, email, topic, message }` as JSON.
 ```
 src/
   data/site.ts          all content
-  components/           Header, Footer, Photo, Clip, SocialLinks, TradeDiagram
-  lib/asset.ts          URL helpers for images and /public files
+  components/           Header, Footer, ScrollStory, Clip, SocialLinks
+  lib/asset.ts          URL helper for /public files
   pages/                About, Contact
   index.css             design tokens and styles
 ```
@@ -58,6 +58,6 @@ src/
 
 ## Compliance notes
 
-- The trade diagram is a labelled illustration, not market data. Avoid adding live prices, tickers or performance numbers.
+- The chart footage is generated and shows no real prices. Avoid adding live prices, tickers or performance numbers.
 - Do not add return claims or testimonials that cannot be backed up.
 - Fill in the SEBI registration line in the footer (`legal.sebi`), or state that he is not SEBI registered.

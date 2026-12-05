@@ -17,19 +17,17 @@ export const site = {
   intro:
     'Clear, no-noise breakdowns of stocks, trends and risk for people who want to understand the market before they put money in it.',
 
-  // The one photo on the site (hero). The id is a free Unsplash photo. To use
-  // your own image, put it in /public/images and set id to '/images/your-file.jpg'.
-  heroImage: {
-    id: 'photo-1639917714192-557a6143f788',
-    alt: 'A monitor showing a price chart on a tidy desk',
+  // The scroll-driven opening of the About page. `frames` is an image sequence
+  // cut from a video clip (see FLOW_PROMPTS.md for how to make a new one).
+  story: {
+    frames: { dir: '/media/chart-frames', count: 96 },
+    rulesLabel: 'Rules I don\'t break',
   },
 
   // Optional video clips (see FLOW_PROMPTS.md). Put the files in /public/media
   // and set the paths here. An empty string keeps that spot as it is.
   media: {
-    heroVideo: '', // '/media/hero.mp4' replaces the hero photo
     aboutVideo: '', // '/media/journal.mp4' appears under the About heading
-    approachVideo: '/media/charts.mp4', // '/media/charts.mp4' appears under the Approach heading
     ctaVideo: '', // '/media/city.mp4' plays behind the dark call-to-action
   },
 

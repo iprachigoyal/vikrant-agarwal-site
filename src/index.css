@@ -70,7 +70,7 @@ a {
 }
 
 [id] {
-  scroll-margin-top: 88px;
+  scroll-margin-top: calc(var(--header-h, 73px) + 16px);
 }
 
 /* Helpers */
@@ -320,35 +320,177 @@ a {
   transform: scaleX(1);
 }
 
-/* Hero */
+/* Scroll story (pinned opening of the About page) */
 
-.hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-  align-items: center;
-  gap: clamp(32px, 6vw, 80px);
-  padding-block: clamp(48px, 7vw, 96px);
+.story {
+  position: relative;
+  /* Slide up under the translucent header so the stage fills the screen. */
+  margin-top: calc(-1 * var(--header-h, 73px));
+  background: var(--ink);
 }
 
-.hero__copy {
+.story__stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  color: #fff;
+}
+
+.story__canvas,
+.story__shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.story__shade {
+  background: linear-gradient(
+    90deg,
+    rgb(9 16 32 / 0.92) 0%,
+    rgb(9 16 32 / 0.72) 42%,
+    rgb(9 16 32 / 0.18) 100%
+  );
+}
+
+.story__panels {
+  position: relative;
+  height: 100%;
+}
+
+.story__panel {
+  position: absolute;
+  inset: 0 24px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  justify-content: center;
   gap: 24px;
+  max-width: 660px;
+  padding-top: var(--header-h, 73px);
+  opacity: 0;
+  transform: translateY(32px);
+  pointer-events: none;
+  transition:
+    opacity 0.45s ease,
+    transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.photo-frame {
-  overflow: hidden;
-  border-radius: 14px;
-  background: var(--bg-soft);
+.story__panel.is-past {
+  transform: translateY(-32px);
 }
 
-.photo {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
+.story__panel.is-active {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.story .display {
+  color: #fff;
+}
+
+.story .display .accent {
+  color: #7fe0b6;
+}
+
+.story .lead {
+  color: #cdd5e6;
+}
+
+.story .eyebrow {
+  color: #9fe6c6;
+}
+
+.story__count {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9fe6c6;
+}
+
+.story__count span {
+  color: #cdd5e6;
+}
+
+.story .btn--ghost {
+  border-color: rgb(255 255 255 / 0.45);
+  color: #fff;
+}
+
+.story .btn--ghost:hover {
+  border-color: #fff;
+}
+
+.story .follow__label {
+  color: #fff;
+}
+
+.story .follow__label::after {
+  background: #fff;
+}
+
+.story .follow__links a {
+  color: #cdd5e6;
+}
+
+.story .follow__links a:hover {
+  color: #fff;
+}
+
+.story__dots {
+  position: absolute;
+  right: 24px;
+  top: 50%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  translate: 0 -50%;
+}
+
+.story__dots li {
+  width: 6px;
+  height: 6px;
+  border-radius: 3px;
+  background: rgb(255 255 255 / 0.4);
+  transition:
+    height 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.story__dots li.is-active {
+  height: 24px;
+  background: #7fe0b6;
+}
+
+.story__hint {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  translate: -50% 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #cdd5e6;
+  transition: opacity 0.3s ease;
+}
+
+.story__hint::after {
+  content: '';
+  width: 1px;
+  height: 28px;
+  background: currentColor;
+}
+
+.story__hint.is-hidden {
+  opacity: 0;
 }
 
 .follow {
@@ -484,140 +626,6 @@ a {
 
 .facts dd {
   font-weight: 600;
-  color: var(--ink);
-}
-
-/* Trade diagram */
-
-.trade-figure {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  margin: 0;
-}
-
-.trade-figure__note {
-  font-size: 13px;
-  color: var(--muted);
-}
-
-.trade {
-  position: relative;
-}
-
-.trade__svg {
-  display: block;
-  width: 100%;
-  height: clamp(150px, 22vw, 240px);
-}
-
-.trade__zone-fill--reward {
-  fill: var(--accent);
-  opacity: 0.1;
-}
-
-.trade__zone-fill--risk {
-  fill: #c2452f;
-  opacity: 0.12;
-}
-
-.trade__line {
-  stroke: var(--ink);
-  stroke-width: 1.5;
-  vector-effect: non-scaling-stroke;
-}
-
-.trade__line--dashed {
-  stroke-dasharray: 5 5;
-}
-
-.trade__dot {
-  position: absolute;
-  width: 12px;
-  height: 12px;
-  border: 2px solid var(--bg-soft);
-  border-radius: 50%;
-  background: var(--ink);
-  translate: -50% -50%;
-}
-
-.candle {
-  stroke-width: 1.5;
-}
-
-.candle line,
-.candle rect {
-  vector-effect: non-scaling-stroke;
-}
-
-.candle--up {
-  fill: var(--accent);
-  stroke: var(--accent);
-}
-
-/* Down candles are hollow, so direction never depends on colour alone. */
-.candle--down {
-  fill: var(--bg-soft);
-  stroke: var(--muted);
-}
-
-.trade__label,
-.trade__zone {
-  position: absolute;
-  translate: 0 -50%;
-  font-size: 13px;
-  line-height: 1.2;
-  white-space: nowrap;
-}
-
-.trade__label {
-  right: 0;
-  padding-left: 6px;
-  background: var(--bg-soft);
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.trade__zone {
-  left: 43%;
-  color: var(--text);
-}
-
-/* Approach */
-
-.approach {
-  display: flex;
-  flex-direction: column;
-  gap: 48px;
-}
-
-.rules {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0 32px;
-}
-
-.rule {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding-block: 24px;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-}
-
-.rule__num {
-  font-family: var(--font-display);
-  font-size: 20px;
-  line-height: 1.4;
-  color: var(--accent);
-}
-
-.rule__title {
-  margin-bottom: 6px;
-  font-family: var(--font-body);
-  font-weight: 600;
-  font-size: 18px;
   color: var(--ink);
 }
 
@@ -885,17 +893,21 @@ a {
 /* Small screens */
 
 @media (max-width: 860px) {
-  .hero,
   .split {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .rules {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* On narrow screens the text sits over the chart, so darken all of it. */
+  .story__shade {
+    background: linear-gradient(rgb(9 16 32 / 0.78), rgb(9 16 32 / 0.9));
   }
 
-  .photo {
-    aspect-ratio: 4 / 3;
+  .story__dots {
+    right: 12px;
+  }
+
+  .story__hint {
+    display: none;
   }
 }
 
@@ -905,14 +917,8 @@ a {
   }
 
   .stats,
-  .rules,
   .social-list {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .trade__label,
-  .trade__zone {
-    font-size: 11px;
   }
 
   .stat,
@@ -936,41 +942,28 @@ a {
     animation: page-in 0.45s ease-out both;
   }
 
-  /* Hero: the copy rises in line by line, the photo wipes in from the top. */
-  .hero__copy > *,
+  /* The intro copy rises in line by line. */
+  .story__panel--intro > *,
   .page-head > * {
     animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
 
-  .hero__copy > :nth-child(2),
+  .story__panel--intro > :nth-child(2),
   .page-head > :nth-child(2) {
     animation-delay: 0.08s;
   }
 
-  .hero__copy > :nth-child(3),
+  .story__panel--intro > :nth-child(3),
   .page-head > :nth-child(3) {
     animation-delay: 0.16s;
   }
 
-  .hero__copy > :nth-child(4) {
+  .story__panel--intro > :nth-child(4) {
     animation-delay: 0.24s;
   }
 
-  .hero__copy > :nth-child(5) {
+  .story__panel--intro > :nth-child(5) {
     animation-delay: 0.32s;
-  }
-
-  .photo-frame {
-    animation: wipe-in 1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s both;
-  }
-
-  .photo-frame .photo {
-    animation: settle 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s both;
-    transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
-  }
-
-  .photo-frame:hover .photo {
-    transform: scale(1.04);
   }
 
   /* The accent word in the headline gets its underline drawn after it lands. */
@@ -1015,64 +1008,10 @@ a {
     --delay: 0.4s;
   }
 
-  /* Trade diagram: candles appear one by one, then the plan is drawn. */
-  .trade .candle,
-  .trade__zone-fill,
-  .trade__label,
-  .trade__zone,
-  .trade__dot {
-    opacity: 0;
-  }
-
-  .trade__line {
-    transform: scaleX(0);
-    transform-box: fill-box;
-    transform-origin: left;
-  }
-
-  .is-visible .candle {
-    animation: candle-in 0.4s ease-out calc(0.3s + var(--i) * 0.08s) forwards;
-  }
-
-  .is-visible .trade__dot {
-    animation: pop 0.4s ease-out 0.9s forwards;
-  }
-
-  .is-visible .trade__line {
-    animation: draw-x 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 1s forwards;
-  }
-
-  .is-visible .trade__zone-fill--reward {
-    animation: fade-to-tint 0.6s ease-out 1.3s forwards;
-  }
-
-  .is-visible .trade__zone-fill--risk {
-    animation: fade-to-tint 0.6s ease-out 1.3s forwards;
-  }
-
-  .is-visible .trade__label,
-  .is-visible .trade__zone {
-    animation: fade 0.5s ease-out 1.6s forwards;
-  }
-
-  /* Small hover touches. */
-  .rule {
-    transition:
-      opacity 0.7s ease var(--delay, 0s),
-      transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--delay, 0s),
-      border-color 0.3s ease;
-  }
-
-  .rule__num {
-    transition: transform 0.3s ease;
-  }
-
-  .rule:hover {
-    border-top-color: var(--accent);
-  }
-
-  .rule:hover .rule__num {
-    transform: translateX(4px);
+  /* The scroll hint breathes until you start scrolling. */
+  .story__hint::after {
+    animation: hint 1.8s ease-in-out infinite;
+    transform-origin: top;
   }
 
   /* Reading progress: a thin line under the header that fills as you scroll. */
@@ -1104,52 +1043,9 @@ a {
   }
 }
 
-@keyframes wipe-in {
-  from {
-    clip-path: inset(0 0 100% 0 round 14px);
-  }
-  to {
-    clip-path: inset(0 0 0 0 round 14px);
-  }
-}
-
-@keyframes settle {
-  from {
-    transform: scale(1.14);
-  }
-}
-
 @keyframes underline {
   to {
     background-size: 100% 2px;
-  }
-}
-
-@keyframes candle-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes pop {
-  from {
-    opacity: 0;
-    scale: 0.2;
-  }
-  to {
-    opacity: 1;
-    scale: 1;
-  }
-}
-
-@keyframes draw-x {
-  to {
-    transform: scaleX(1);
   }
 }
 
@@ -1159,15 +1055,58 @@ a {
   }
 }
 
-@keyframes fade-to-tint {
-  to {
-    opacity: 0.12;
+@keyframes hint {
+  0%,
+  100% {
+    transform: scaleY(0.4);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
   }
 }
 
 @keyframes progress {
   to {
     transform: scaleX(1);
+  }
+}
+
+/* Reduce motion: no pinning. The panels simply follow one another. */
+@media (prefers-reduced-motion: reduce) {
+  .story {
+    height: auto !important;
+  }
+
+  .story__stage {
+    position: relative;
+    height: auto;
+  }
+
+  .story__shade {
+    background: rgb(9 16 32 / 0.84);
+  }
+
+  .story__panels {
+    display: flex;
+    flex-direction: column;
+    gap: 72px;
+    padding-block: calc(var(--header-h, 73px) + 64px) 96px;
+  }
+
+  .story__panel {
+    position: static;
+    padding-top: 0;
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    transition: none;
+  }
+
+  .story__dots,
+  .story__hint {
+    display: none;
   }
 }
 
