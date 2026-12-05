@@ -25,7 +25,7 @@ Besides the scroll opening, the site can show short silent clips in two spots (A
 
 ## Motion
 
-The opening is scroll-driven: `ScrollStory` pins the stage and uses scroll position to pick the chart frame and the text panel. The rest is CSS, in the "Motion" block at the end of `src/index.css`: intro entrance, scroll reveal, hover touches and a reading-progress line. To make an element rise in on scroll, add `data-reveal` to it; put `stagger` on the parent to sequence its children. Everything is switched off for visitors who have "reduce motion" turned on.
+Scrolling is smoothed with [Lenis](https://lenis.darkroom.engineering/) (set up in `src/App.tsx`). The opening is scroll-driven: `ScrollStory` pins the stage and uses scroll position to pick the chart frame and the text panel. The rest is CSS, in the "Motion" block at the end of `src/index.css`: intro entrance, scroll reveal, hover touches and a reading-progress line. To make an element rise in on scroll, add `data-reveal` to it; put `stagger` on the parent to sequence its children. Everything is switched off for visitors who have "reduce motion" turned on.
 
 ## Contact form
 

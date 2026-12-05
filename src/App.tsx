@@ -1,20 +1,40 @@
-import { useEffect } from 'react'
+import Lenis from 'lenis'
+import 'lenis/dist/lenis.css'
+import { useEffect, useRef } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import About from './pages/About'
 import Contact from './pages/Contact'
 
-function ScrollToTop() {
-  const { pathname, hash } = useLocation()
+// Smooth, weighted scrolling for mouse wheels and trackpads (Lenis). It also
+// handles the jump to the top on a page change and the glide to #anchors.
+// Touch screens keep their native scrolling, and visitors with "reduce motion"
+// on get plain browser scrolling.
+function useSmoothScroll(pathname: string) {
+  const lenisRef = useRef<Lenis | null>(null)
+
   useEffect(() => {
-    if (hash) {
-      document.querySelector(hash)?.scrollIntoView()
-    } else {
-      window.scrollTo(0, 0)
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const headerOffset = () =>
+      -(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 73)
+    const lenis = new Lenis({
+      autoRaf: true,
+      lerp: 0.085,
+      wheelMultiplier: 0.9,
+      anchors: { offset: headerOffset() },
+    })
+    lenisRef.current = lenis
+    return () => {
+      lenis.destroy()
+      lenisRef.current = null
     }
-  }, [pathname, hash])
-  return null
+  }, [])
+
+  useEffect(() => {
+    if (lenisRef.current) lenisRef.current.scrollTo(0, { immediate: true, force: true })
+    else window.scrollTo(0, 0)
+  }, [pathname])
 }
 
 // Adds .is-visible to every [data-reveal] element the first time it scrolls
@@ -43,6 +63,7 @@ function useReveal(pathname: string) {
 
 export default function App() {
   const { pathname } = useLocation()
+  useSmoothScroll(pathname)
   useReveal(pathname)
 
   return (
@@ -50,7 +71,6 @@ export default function App() {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <ScrollToTop />
       <Header />
       {/* The key restarts the page-in animation on every route change. */}
       <main id="main" key={pathname} className="page">

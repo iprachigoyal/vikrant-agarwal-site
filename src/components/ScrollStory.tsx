@@ -6,8 +6,8 @@ import { asset } from '../lib/asset'
 
 // The opening of the About page. The section is several screens tall, but its
 // stage stays pinned while you scroll through it. Scroll position does two things:
-//   1. picks which frame of the chart clip is drawn on the canvas, so the chart
-//      moves as you scroll and stops when you stop;
+//   1. picks which frame of the chart clip is painted on the canvas. The chart
+//      eases toward that frame, so it glides as you scroll and settles when you stop;
 //   2. picks which text panel is showing: the intro first, then one rule at a time.
 // With "reduce motion" on, nothing is pinned: the first frame is shown and all
 // the panels are laid out one after another (see "Scroll story" in index.css).
@@ -33,44 +33,59 @@ export default function ScrollStory() {
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const images: (HTMLImageElement | undefined)[] = []
-    let wanted = 0
-    let drawn = -1
+    let target = 0 // frame the scroll position asks for (can be fractional)
+    let shown = 0 // frame currently on screen; eases toward target
     let raf = 0
     let cancelled = false
 
-    // Draw the wanted frame, or the closest one that has loaded so far.
-    const draw = () => {
-      let i = wanted
-      while (i > 0 && !images[i]) i--
-      const img = images[i]
-      if (!img || i === drawn) return
+    const cover = (img: HTMLImageElement) => {
       const scale = Math.max(canvas.width / img.naturalWidth, canvas.height / img.naturalHeight)
       const w = img.naturalWidth * scale
       const h = img.naturalHeight * scale
       ctx.drawImage(img, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h)
-      drawn = i
+    }
+
+    // Paint position `shown`. Between two frames, the next one is blended over
+    // the current one, so the chart glides instead of stepping.
+    const render = () => {
+      let base = Math.floor(shown)
+      const blend = shown - base
+      while (base > 0 && !images[base]) base--
+      const img = images[base]
+      if (!img) return
+      ctx.globalAlpha = 1
+      cover(img)
+      const next = images[base + 1]
+      if (next && blend > 0.01) {
+        ctx.globalAlpha = blend
+        cover(next)
+        ctx.globalAlpha = 1
+      }
+    }
+
+    // Ease `shown` toward `target` a little every frame until it gets there.
+    const tick = () => {
+      raf = 0
+      const gap = target - shown
+      shown = Math.abs(gap) < 0.01 ? target : shown + gap * 0.14
+      render()
+      if (shown !== target) raf = requestAnimationFrame(tick)
     }
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
       canvas.width = Math.round(canvas.clientWidth * dpr)
       canvas.height = Math.round(canvas.clientHeight * dpr)
-      drawn = -1
-      draw()
-    }
-
-    const update = () => {
-      raf = 0
-      const rect = section.getBoundingClientRect()
-      const distance = rect.height - window.innerHeight
-      const progress = distance > 0 ? clamp(-rect.top / distance) : 0
-      wanted = Math.round(progress * (count - 1))
-      draw()
-      setActive(Math.min(steps - 1, Math.floor(progress * steps)))
+      render()
     }
 
     const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update)
+      const rect = section.getBoundingClientRect()
+      const distance = rect.height - window.innerHeight
+      const progress = distance > 0 ? clamp(-rect.top / distance) : 0
+      target = progress * (count - 1)
+      setActive(Math.min(steps - 1, Math.floor(progress * steps)))
+      if (!raf) raf = requestAnimationFrame(tick)
     }
 
     const load = (i: number) =>
@@ -79,7 +94,7 @@ export default function ScrollStory() {
         img.decoding = 'async'
         img.onload = () => {
           images[i] = img
-          if (!cancelled) draw()
+          if (!cancelled && !raf) render()
           resolve()
         }
         img.onerror = () => resolve()
@@ -99,7 +114,7 @@ export default function ScrollStory() {
     loadAll()
     window.addEventListener('resize', resize)
     if (!reduceMotion) {
-      update()
+      onScroll()
       window.addEventListener('scroll', onScroll, { passive: true })
     }
 
