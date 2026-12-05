@@ -1,0 +1,52 @@
+# Vikrant Agarwal: personal site
+
+Two-page site (About and Contact) for Vikrant Agarwal, built with React, TypeScript, Vite and React Router.
+
+## Run it
+
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # production build in dist/
+npm run preview  # serve the build locally
+```
+
+## Editing content
+
+Everything about Vikrant lives in `src/data/site.ts`: name, role, headline, stats, bio, principles, social links, contact details and the footer disclaimer. Replace each `[BRACKETED]` value with the real one.
+
+- **Social links**: set `url` on each entry. A tile with an empty `url` renders without a link.
+- **Portrait**: drop the image in `public/` and set `about.portrait` (for example `/vikrant.jpg`).
+- **Accent colour**: change `--accent` in `src/index.css`.
+
+## Contact form
+
+With no backend set, submitting the form opens the visitor's mail app addressed to `contact.email`.
+
+To collect messages properly, create a form endpoint (Formspree, Getform, or your own API) and add it to `.env`:
+
+```
+VITE_FORM_ENDPOINT=https://formspree.io/f/your-id
+```
+
+The form then POSTs `{ name, email, topic, message }` as JSON.
+
+## Structure
+
+```
+src/
+  data/site.ts          all content
+  components/           Header, Footer, CandleChart, SocialLinks
+  pages/                About, Contact
+  index.css             design tokens and styles
+```
+
+## Deploying
+
+It is a client-side routed app, so the host must serve `index.html` for unknown paths. `public/_redirects` already does this on Netlify. On Vercel, add a rewrite to `/index.html`.
+
+## Compliance notes
+
+- The hero chart is an illustration, not market data. Avoid adding live prices or tickers.
+- Do not add return claims or testimonials that cannot be backed up.
+- Fill in the SEBI registration line in the footer (`legal.sebi`), or state that he is not SEBI registered.
