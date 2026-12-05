@@ -16,7 +16,6 @@ npm run preview  # serve the build locally
 Everything about Vikrant lives in `src/data/site.ts`: name, role, headline, stats, bio, principles, social links, contact details and the footer disclaimer. Replace each `[BRACKETED]` value with the real one.
 
 - **Social links**: set `url` on each entry. A tile with an empty `url` renders without a link.
-- **Portrait**: drop the image in `public/` and set `about.portrait` (for example `/vikrant.jpg`).
 - **Accent colour**: change `--accent` in `src/index.css`.
 
 ## Contact form
@@ -36,7 +35,7 @@ The form then POSTs `{ name, email, topic, message }` as JSON.
 ```
 src/
   data/site.ts          all content
-  components/           Header, Footer, CandleChart, SocialLinks
+  components/           Header, Footer, TrendChart, SocialLinks
   pages/                About, Contact
   index.css             design tokens and styles
 ```

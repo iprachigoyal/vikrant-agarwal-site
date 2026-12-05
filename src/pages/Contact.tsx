@@ -51,7 +51,7 @@ export default function Contact() {
 
         <dl className="details">
           <div className="details__row">
-            <dt className="mono">Email</dt>
+            <dt>Email</dt>
             <dd>
               {contact.email ? (
                 <a className="accent" href={`mailto:${contact.email}`}>
@@ -63,15 +63,15 @@ export default function Contact() {
             </dd>
           </div>
           <div className="details__row">
-            <dt className="mono">Phone / WhatsApp</dt>
+            <dt>Phone / WhatsApp</dt>
             <dd>{contact.phone}</dd>
           </div>
           <div className="details__row">
-            <dt className="mono">Based in</dt>
+            <dt>Based in</dt>
             <dd>{contact.city}</dd>
           </div>
           <div className="details__row">
-            <dt className="mono">Reply time</dt>
+            <dt>Reply time</dt>
             <dd>{contact.replyTime}</dd>
           </div>
         </dl>

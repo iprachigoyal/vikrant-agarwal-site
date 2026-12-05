@@ -10,7 +10,7 @@ export default function Footer() {
           <span>
             &copy; {year} {site.name}. All rights reserved.
           </span>
-          <span className="mono">SEBI registration: {site.legal.sebi}</span>
+          <span>SEBI registration: {site.legal.sebi}</span>
         </div>
         <p className="site-footer__disclaimer">Disclaimer: {site.legal.disclaimer}</p>
       </div>

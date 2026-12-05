@@ -12,7 +12,8 @@ export const site = {
   name: 'Vikrant Agarwal',
   initials: 'VA',
   role: '[ROLE: e.g. Equity trader and market educator]',
-  headline: 'Reading the market with process, not prediction.',
+  // The middle part is shown in the accent colour.
+  headline: ['Reading the market with ', 'process', ', not prediction.'],
   intro:
     'Clear, no-noise breakdowns of stocks, trends and risk for people who want to understand the market before they put money in it.',
 
@@ -24,7 +25,6 @@ export const site = {
   ],
 
   about: {
-    portrait: '', // e.g. '/vikrant.jpg' (put the file in /public)
     paragraphs: [
       "I'm Vikrant Agarwal. [2 TO 3 LINES: how you started in the markets, what you trade or invest in, and who you help.]",
       '[BACKGROUND: qualifications, firms you have worked with, certifications such as NISM, and SEBI registration if any.]',

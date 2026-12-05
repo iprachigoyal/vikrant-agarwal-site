@@ -20,7 +20,7 @@ const Arrow = () => (
 export default function SocialLinks({ variant = 'tiles' }: Props) {
   if (variant === 'inline') {
     return (
-      <ul className="social-inline mono">
+      <ul className="social-inline" aria-label="Social profiles">
         {site.socials.map((s) => (
           <li key={s.name}>
             <a href={s.url || '#connect'} {...external(s.url)}>
@@ -39,7 +39,7 @@ export default function SocialLinks({ variant = 'tiles' }: Props) {
           <a className="social" href={s.url || undefined} {...external(s.url)}>
             <span className="social__text">
               <span className="social__name">{s.name}</span>
-              <span className="social__handle mono">{s.handle}</span>
+              <span className="social__handle">{s.handle}</span>
             </span>
             {variant === 'tiles' && <Arrow />}
           </a>
