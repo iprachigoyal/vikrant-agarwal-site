@@ -42,7 +42,9 @@ src/
 
 ## Deploying
 
-It is a client-side routed app, so the host must serve `index.html` for unknown paths. `public/_redirects` already does this on Netlify. On Vercel, add a rewrite to `/index.html`.
+**GitHub Pages (set up):** `.github/workflows/deploy.yml` builds and deploys on every push to `main`. One-time setup in the repo: Settings > Pages > Source: **GitHub Actions**. The site is then served at `https://<user>.github.io/<repo>/`, and the workflow passes that sub-path to Vite as `VITE_BASE`.
+
+**Netlify / Vercel:** it is a client-side routed app, so the host must serve `index.html` for unknown paths. `public/_redirects` already does this on Netlify. On Vercel, add a rewrite to `/index.html`.
 
 ## Compliance notes
 
