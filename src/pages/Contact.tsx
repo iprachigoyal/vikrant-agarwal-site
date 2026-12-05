@@ -1,5 +1,4 @@
 import { useEffect, useState, type FormEvent } from 'react'
-import Photo from '../components/Photo'
 import SocialLinks from '../components/SocialLinks'
 import { site } from '../data/site'
 
@@ -43,98 +42,100 @@ export default function Contact() {
 
   return (
     <>
-      <section className="page-hero">
-        <Photo id={site.images.skyline.id} alt="" sizes="100vw" className="cover-bg" eager />
-        <div className="container page-hero__inner">
-          <p className="eyebrow eyebrow--light">Contact</p>
-          <h1 className="display display--sm">Let's talk markets.</h1>
-          <p className="page-hero__text">
-            For workshops, speaking requests and partnerships, send a note. I read every message.
-          </p>
-        </div>
+      <section className="container page-head">
+        <p className="eyebrow">Contact</p>
+        <h1 className="display">Let's talk markets.</h1>
+        <p className="lead">
+          For workshops, speaking requests and partnerships, send a note. I read every message.
+        </p>
       </section>
 
-      <section className="container section contact">
-      <div className="contact__info">
-        <h2 className="form__title">Reach me directly</h2>
+      <section className="container contact">
+        <div className="contact__info">
+          <dl className="details">
+            <div className="details__row">
+              <dt>Email</dt>
+              <dd>
+                {contact.email ? (
+                  <a className="link" href={`mailto:${contact.email}`}>
+                    {contact.email}
+                  </a>
+                ) : (
+                  '[EMAIL ADDRESS]'
+                )}
+              </dd>
+            </div>
+            <div className="details__row">
+              <dt>Phone / WhatsApp</dt>
+              <dd>{contact.phone}</dd>
+            </div>
+            <div className="details__row">
+              <dt>Based in</dt>
+              <dd>{contact.city}</dd>
+            </div>
+            <div className="details__row">
+              <dt>Reply time</dt>
+              <dd>{contact.replyTime}</dd>
+            </div>
+          </dl>
 
-        <dl className="details">
-          <div className="details__row">
-            <dt>Email</dt>
-            <dd>
-              {contact.email ? (
-                <a className="accent" href={`mailto:${contact.email}`}>
-                  {contact.email}
-                </a>
-              ) : (
-                <span className="accent">[EMAIL ADDRESS]</span>
-              )}
-            </dd>
+          <div id="connect">
+            <h2 className="eyebrow">Or find me on</h2>
+            <SocialLinks />
           </div>
-          <div className="details__row">
-            <dt>Phone / WhatsApp</dt>
-            <dd>{contact.phone}</dd>
-          </div>
-          <div className="details__row">
-            <dt>Based in</dt>
-            <dd>{contact.city}</dd>
-          </div>
-          <div className="details__row">
-            <dt>Reply time</dt>
-            <dd>{contact.replyTime}</dd>
-          </div>
-        </dl>
+        </div>
 
-        <div id="connect" className="stack-sm">
-          <h2 className="eyebrow eyebrow--muted">Or find me on</h2>
-          <SocialLinks variant="compact" />
-        </div>
-      </div>
-
-      <form className="form" onSubmit={handleSubmit}>
-        <h2 className="form__title">Send a message</h2>
-        <div className="field">
-          <label htmlFor="cf-name">Name</label>
-          <input id="cf-name" name="name" type="text" placeholder="Your name" autoComplete="name" required />
-        </div>
-        <div className="field">
-          <label htmlFor="cf-email">Email</label>
-          <input
-            id="cf-email"
-            name="email"
-            type="email"
-            placeholder="you@example.com"
-            autoComplete="email"
-            required
-          />
-        </div>
-        <div className="field">
-          <label htmlFor="cf-topic">What is this about?</label>
-          <select id="cf-topic" name="topic" defaultValue={contact.topics[0]}>
-            {contact.topics.map((t) => (
-              <option key={t}>{t}</option>
-            ))}
-          </select>
-        </div>
-        <div className="field">
-          <label htmlFor="cf-msg">Message</label>
-          <textarea
-            id="cf-msg"
-            name="message"
-            rows={5}
-            placeholder="What would you like to talk about?"
-            required
-          />
-        </div>
-        <button type="submit" className="btn btn--primary" disabled={status === 'sending'}>
-          {status === 'sending' ? 'Sending...' : 'Send message'}
-        </button>
-        <p role="status" className="form__status">
-          {status === 'sent' && 'Thanks. Your message is on its way.'}
-          {status === 'error' && 'Something went wrong. Please email me directly instead.'}
-        </p>
-        <p className="form__note">I can't give personal buy or sell advice over messages.</p>
-      </form>
+        <form className="form" onSubmit={handleSubmit}>
+          <h2 className="form__title">Send a message</h2>
+          <div className="field">
+            <label htmlFor="cf-name">Name</label>
+            <input
+              id="cf-name"
+              name="name"
+              type="text"
+              placeholder="Your name"
+              autoComplete="name"
+              required
+            />
+          </div>
+          <div className="field">
+            <label htmlFor="cf-email">Email</label>
+            <input
+              id="cf-email"
+              name="email"
+              type="email"
+              placeholder="you@example.com"
+              autoComplete="email"
+              required
+            />
+          </div>
+          <div className="field">
+            <label htmlFor="cf-topic">What is this about?</label>
+            <select id="cf-topic" name="topic" defaultValue={contact.topics[0]}>
+              {contact.topics.map((t) => (
+                <option key={t}>{t}</option>
+              ))}
+            </select>
+          </div>
+          <div className="field">
+            <label htmlFor="cf-msg">Message</label>
+            <textarea
+              id="cf-msg"
+              name="message"
+              rows={5}
+              placeholder="What would you like to talk about?"
+              required
+            />
+          </div>
+          <button type="submit" className="btn btn--primary" disabled={status === 'sending'}>
+            {status === 'sending' ? 'Sending...' : 'Send message'}
+          </button>
+          <p role="status" className="form__status">
+            {status === 'sent' && 'Thanks. Your message is on its way.'}
+            {status === 'error' && 'Something went wrong. Please email me directly instead.'}
+          </p>
+          <p className="form__note">I can't give personal buy or sell advice over messages.</p>
+        </form>
       </section>
     </>
   )

@@ -16,7 +16,7 @@ npm run preview  # serve the build locally
 Everything about Vikrant lives in `src/data/site.ts`: name, role, headline, stats, bio, principles, social links, contact details and the footer disclaimer. Replace each `[BRACKETED]` value with the real one.
 
 - **Social links**: set `url` on each entry. A tile with an empty `url` renders without a link.
-- **Photos**: `images` in `site.ts`. The ids are free Unsplash photos served from Unsplash's CDN. To use your own, put the file in `public/images/` and set the id to its path (for example `/images/desk.jpg`).
+- **Photo**: the site uses one photo, in the hero. It is `heroImage` in `site.ts`, a free Unsplash photo served from Unsplash's CDN. To use your own, put the file in `public/images/` and set the id to its path (for example `/images/desk.jpg`).
 - **Accent colour**: change `--accent` in `src/index.css`.
 
 ## Contact form
@@ -36,7 +36,7 @@ The form then POSTs `{ name, email, topic, message }` as JSON.
 ```
 src/
   data/site.ts          all content
-  components/           Header, Footer, Photo, TrendChart, SocialLinks
+  components/           Header, Footer, Photo, SocialLinks
   pages/                About, Contact
   index.css             design tokens and styles
 ```
@@ -49,6 +49,6 @@ src/
 
 ## Compliance notes
 
-- The hero chart is an illustration, not market data. Avoid adding live prices or tickers.
+- Avoid adding live prices or tickers.
 - Do not add return claims or testimonials that cannot be backed up.
 - Fill in the SEBI registration line in the footer (`legal.sebi`), or state that he is not SEBI registered.

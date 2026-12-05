@@ -17,23 +17,11 @@ export const site = {
   intro:
     'Clear, no-noise breakdowns of stocks, trends and risk for people who want to understand the market before they put money in it.',
 
-  // Photos. Each id is an Unsplash photo (free to use). To use your own image,
-  // put the file in /public/images and set id to its path, e.g. '/images/desk.jpg'.
-  images: {
-    hero: {
-      id: 'photo-1639917714192-557a6143f788',
-      alt: 'A monitor showing a price chart on a tidy desk',
-    },
-    about: {
-      id: 'photo-1743712578499-7266d3d89dc3',
-      alt: 'The Bombay Stock Exchange tower seen from the street',
-      caption: 'Dalal Street, Mumbai',
-    },
-    approach: {
-      id: 'photo-1767424412548-1a1ac7f4b9bc',
-      alt: 'Candlestick charts on a tablet in front of trading screens',
-    },
-    skyline: { id: 'photo-1666843527155-14ec5f016802' },
+  // The one photo on the site (hero). The id is a free Unsplash photo. To use
+  // your own image, put it in /public/images and set id to '/images/your-file.jpg'.
+  heroImage: {
+    id: 'photo-1639917714192-557a6143f788',
+    alt: 'A monitor showing a price chart on a tidy desk',
   },
 
   // Only real, verifiable numbers. Remove an item if there is nothing to show.
@@ -49,9 +37,9 @@ export const site = {
       '[BACKGROUND: qualifications, firms you have worked with, certifications such as NISM, and SEBI registration if any.]',
     ],
     facts: [
-      'Based in [CITY]',
-      'Focus: [EQUITIES / F&O / SWING / LONG TERM]',
-      'In markets since [YEAR]',
+      { label: 'Based in', value: '[CITY]' },
+      { label: 'Focus', value: '[EQUITIES / F&O / SWING / LONG TERM]' },
+      { label: 'In the markets since', value: '[YEAR]' },
     ],
   },
 

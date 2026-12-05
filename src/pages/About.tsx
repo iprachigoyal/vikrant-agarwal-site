@@ -1,7 +1,6 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import Photo from '../components/Photo'
-import TrendChart from '../components/TrendChart'
 import SocialLinks from '../components/SocialLinks'
 import { site } from '../data/site'
 
@@ -11,48 +10,36 @@ export default function About() {
   }, [])
 
   const [before, highlight, after] = site.headline
-  const { images } = site
 
   return (
     <>
-      <section className="hero">
-        <div className="container hero__inner">
-          <div className="hero__copy">
-            <p className="pill">
-              <span className="pill__dot" aria-hidden="true" />
-              {site.name} · {site.role}
-            </p>
-            <h1 className="display">
-              {before}
-              <span className="accent">{highlight}</span>
-              {after}
-            </h1>
-            <p className="lead">{site.intro}</p>
-            <div className="btn-row">
-              <Link to="/contact" className="btn btn--primary">
-                Get in touch
-              </Link>
-              <a href="#connect" className="btn btn--ghost">
-                Follow on social
-              </a>
-            </div>
-            <SocialLinks variant="inline" />
+      <section className="container hero">
+        <div className="hero__copy">
+          <p className="eyebrow">
+            {site.name} · {site.role}
+          </p>
+          <h1 className="display">
+            {before}
+            <em className="accent">{highlight}</em>
+            {after}
+          </h1>
+          <p className="lead">{site.intro}</p>
+          <div className="btn-row">
+            <Link to="/contact" className="btn btn--primary">
+              Get in touch
+            </Link>
+            <a href="#about" className="btn btn--ghost">
+              About me
+            </a>
           </div>
-
-          <div className="hero__media">
-            <Photo
-              id={images.hero.id}
-              alt={images.hero.alt}
-              sizes="(max-width: 900px) 100vw, 480px"
-              eager
-            />
-            <p className="float-chip">
-              <span className="pill__dot" aria-hidden="true" />
-              Process over prediction
-            </p>
-            <TrendChart floating />
-          </div>
+          <SocialLinks variant="inline" />
         </div>
+        <Photo
+          id={site.heroImage.id}
+          alt={site.heroImage.alt}
+          sizes="(max-width: 900px) 100vw, 460px"
+          eager
+        />
       </section>
 
       <section aria-label="Highlights" className="container">
@@ -66,75 +53,68 @@ export default function About() {
         </dl>
       </section>
 
-      <section id="about" className="container section about">
-        <figure className="media">
-          <Photo
-            id={images.about.id}
-            alt={images.about.alt}
-            sizes="(max-width: 900px) 100vw, 440px"
-          />
-          <figcaption className="media__tag">{images.about.caption}</figcaption>
-        </figure>
-        <div className="about__body">
+      <section id="about" className="container section split">
+        <div className="split__head">
           <p className="eyebrow">About</p>
           <h2 className="title">The person behind the charts.</h2>
+        </div>
+        <div className="split__body">
           {site.about.paragraphs.map((p) => (
             <p key={p} className="body-lg">
               {p}
             </p>
           ))}
-          <ul className="chips">
+          <dl className="facts">
             {site.about.facts.map((f) => (
-              <li key={f}>{f}</li>
+              <div key={f.label}>
+                <dt>{f.label}</dt>
+                <dd>{f.value}</dd>
+              </div>
             ))}
-          </ul>
+          </dl>
         </div>
       </section>
 
-      <section id="approach" className="band band--soft">
-        <div className="container section approach">
-          <div className="approach__side">
-            <div className="section-head">
-              <p className="eyebrow">Approach</p>
-              <h2 className="title">Four rules I don't break.</h2>
-            </div>
-            <Photo
-              id={images.approach.id}
-              alt={images.approach.alt}
-              sizes="(max-width: 900px) 100vw, 440px"
-            />
+      <section id="approach" className="band">
+        <div className="container section split">
+          <div className="split__head">
+            <p className="eyebrow">Approach</p>
+            <h2 className="title">Four rules I don't break.</h2>
           </div>
-          <ol className="principles">
+          <ol className="rules">
             {site.principles.map((p, i) => (
-              <li key={p.title} className="principle">
-                <span className="principle__num" aria-hidden="true">
-                  {i + 1}
+              <li key={p.title} className="rule">
+                <span className="rule__num" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
                 </span>
-                <h3 className="principle__title">{p.title}</h3>
-                <p>{p.body}</p>
+                <div>
+                  <h3 className="rule__title">{p.title}</h3>
+                  <p>{p.body}</p>
+                </div>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      <section id="connect" className="container section stack-lg">
-        <div className="section-head section-head--center">
+      <section id="connect" className="container section split">
+        <div className="split__head">
           <p className="eyebrow">Connect</p>
-          <h2 className="title">Follow the work where you already scroll.</h2>
+          <h2 className="title">Follow the work.</h2>
         </div>
-        <SocialLinks variant="tiles" />
+        <SocialLinks />
       </section>
 
       <section className="container cta-wrap">
         <div className="cta">
-          <Photo id={images.skyline.id} alt="" sizes="100vw" className="cover-bg" />
-          <h2 className="title">Have a question or a collaboration in mind?</h2>
-          <p className="cta__text">
-            Workshops, speaking requests and partnerships all start with a message.
-          </p>
+          <div>
+            <h2 className="title">Have a question or a collaboration in mind?</h2>
+            <p className="cta__text">
+              Workshops, speaking requests and partnerships all start with a message.
+            </p>
+          </div>
           <Link to="/contact" className="btn btn--light">
-            Go to contact page
+            Get in touch
           </Link>
         </div>
       </section>
