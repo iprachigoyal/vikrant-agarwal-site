@@ -40,9 +40,9 @@ const area = `${line} L ${W} ${H} L 0 ${H} Z`
 const last = points[points.length - 1]
 const gridLines = [60, 120, 180, 240]
 
-export default function TrendChart() {
+export default function TrendChart({ floating = false }: { floating?: boolean }) {
   return (
-    <figure className="chart-card">
+    <figure className={floating ? 'chart-card chart-card--float' : 'chart-card'}>
       <div className="chart-card__head">
         <span className="chart-card__label">Price action study</span>
         <span className="chart-card__tag">Illustration</span>
@@ -66,9 +66,11 @@ export default function TrendChart() {
         <circle cx={last[0]} cy={last[1]} r="14" className="chart__halo" />
         <circle cx={last[0]} cy={last[1]} r="6" className="chart__dot" />
       </svg>
-      <figcaption className="chart-card__note">
-        Illustrative chart for design only. Not market data or a recommendation.
-      </figcaption>
+      {!floating && (
+        <figcaption className="chart-card__note">
+          Illustrative chart for design only. Not market data or a recommendation.
+        </figcaption>
+      )}
     </figure>
   )
 }

@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react'
+import Photo from '../components/Photo'
 import SocialLinks from '../components/SocialLinks'
 import { site } from '../data/site'
 
@@ -41,13 +42,21 @@ export default function Contact() {
   }
 
   return (
-    <section className="container section contact">
+    <>
+      <section className="page-hero">
+        <Photo id={site.images.skyline.id} alt="" sizes="100vw" className="cover-bg" eager />
+        <div className="container page-hero__inner">
+          <p className="eyebrow eyebrow--light">Contact</p>
+          <h1 className="display display--sm">Let's talk markets.</h1>
+          <p className="page-hero__text">
+            For workshops, speaking requests and partnerships, send a note. I read every message.
+          </p>
+        </div>
+      </section>
+
+      <section className="container section contact">
       <div className="contact__info">
-        <p className="eyebrow">Contact</p>
-        <h1 className="display display--sm">Let's talk markets.</h1>
-        <p className="body-lg">
-          For workshops, speaking requests and partnerships, send a note. I read every message.
-        </p>
+        <h2 className="form__title">Reach me directly</h2>
 
         <dl className="details">
           <div className="details__row">
@@ -126,6 +135,7 @@ export default function Contact() {
         </p>
         <p className="form__note">I can't give personal buy or sell advice over messages.</p>
       </form>
-    </section>
+      </section>
+    </>
   )
 }
