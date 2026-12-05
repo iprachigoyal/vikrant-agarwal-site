@@ -1,7 +1,9 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import Photo from '../components/Photo'
+import { RecoveryChart, StreakChart } from '../components/RiskCharts'
 import SocialLinks from '../components/SocialLinks'
+import TradeDiagram from '../components/TradeDiagram'
 import { site } from '../data/site'
 
 export default function About() {
@@ -72,6 +74,21 @@ export default function About() {
               </div>
             ))}
           </dl>
+        </div>
+      </section>
+
+      <section id="risk" className="container section risk">
+        <div className="risk__head">
+          <p className="eyebrow">The math</p>
+          <h2 className="title">Why risk comes first.</h2>
+          <p className="lead">
+            Three pictures that explain most of my process. None of them needs a prediction.
+          </p>
+        </div>
+        <TradeDiagram />
+        <div className="risk__pair">
+          <RecoveryChart />
+          <StreakChart />
         </div>
       </section>
 

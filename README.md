@@ -36,7 +36,7 @@ The form then POSTs `{ name, email, topic, message }` as JSON.
 ```
 src/
   data/site.ts          all content
-  components/           Header, Footer, Photo, SocialLinks
+  components/           Header, Footer, Photo, SocialLinks, TradeDiagram, RiskCharts
   pages/                About, Contact
   index.css             design tokens and styles
 ```
@@ -49,6 +49,6 @@ src/
 
 ## Compliance notes
 
-- Avoid adding live prices or tickers.
+- The charts are arithmetic (drawdown recovery, losing streaks) and one labelled illustration. Avoid adding live prices, tickers or performance numbers.
 - Do not add return claims or testimonials that cannot be backed up.
 - Fill in the SEBI registration line in the footer (`legal.sebi`), or state that he is not SEBI registered.
