@@ -19,6 +19,10 @@ Everything about Vikrant lives in `src/data/site.ts`: name, role, headline, stat
 - **Photo**: the site uses one photo, in the hero. It is `heroImage` in `site.ts`, a free Unsplash photo served from Unsplash's CDN. To use your own, put the file in `public/images/` and set the id to its path (for example `/images/desk.jpg`).
 - **Accent colour**: change `--accent` in `src/index.css`.
 
+## Motion
+
+All animation is CSS, in the "Motion" block at the end of `src/index.css`: hero entrance, scroll reveal, the trade diagram drawing itself, hover touches and a reading-progress line. To make an element rise in on scroll, add `data-reveal` to it; put `stagger` on the parent to sequence its children. Everything is switched off for visitors who have "reduce motion" turned on.
+
 ## Contact form
 
 With no backend set, submitting the form opens the visitor's mail app addressed to `contact.email`.
@@ -36,7 +40,7 @@ The form then POSTs `{ name, email, topic, message }` as JSON.
 ```
 src/
   data/site.ts          all content
-  components/           Header, Footer, Photo, SocialLinks, TradeDiagram, RiskCharts
+  components/           Header, Footer, Photo, SocialLinks, TradeDiagram
   pages/                About, Contact
   index.css             design tokens and styles
 ```
@@ -49,6 +53,6 @@ src/
 
 ## Compliance notes
 
-- The charts are arithmetic (drawdown recovery, losing streaks) and one labelled illustration. Avoid adding live prices, tickers or performance numbers.
+- The trade diagram is a labelled illustration, not market data. Avoid adding live prices, tickers or performance numbers.
 - Do not add return claims or testimonials that cannot be backed up.
 - Fill in the SEBI registration line in the footer (`legal.sebi`), or state that he is not SEBI registered.

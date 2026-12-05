@@ -51,7 +51,7 @@ export default function Contact() {
       </section>
 
       <section className="container contact">
-        <div className="contact__info">
+        <div className="contact__info" data-reveal>
           <dl className="details">
             <div className="details__row">
               <dt>Email</dt>
@@ -85,7 +85,7 @@ export default function Contact() {
           </div>
         </div>
 
-        <form className="form" onSubmit={handleSubmit}>
+        <form className="form" onSubmit={handleSubmit} data-reveal>
           <h2 className="form__title">Send a message</h2>
           <div className="field">
             <label htmlFor="cf-name">Name</label>

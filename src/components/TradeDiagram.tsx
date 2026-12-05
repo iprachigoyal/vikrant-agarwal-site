@@ -1,5 +1,9 @@
+import type { CSSProperties } from 'react'
+
 // An illustration of a planned trade: entry, stop-loss and target at 1:2.
 // The candles are made up for the picture and are not market data.
+// When the figure scrolls into view the candles appear one by one, then the
+// trade plan is drawn (see "Trade diagram" in index.css).
 
 const W = 760
 // Only the band of the chart that holds the candles is drawn.
@@ -35,17 +39,7 @@ const pct = (y: number) => `${((y - TOP) / H) * 100}%`
 
 export default function TradeDiagram() {
   return (
-    <figure className="chart chart--wide">
-      <figcaption className="chart__head chart__head--row">
-        <div>
-          <h3 className="chart__title">Know the exit before the entry</h3>
-          <p className="chart__sub">
-            Every trade is planned with a stop-loss and a target. Here, 1 of risk for 2 of reward.
-          </p>
-        </div>
-        <span className="chart__tag">Illustration</span>
-      </figcaption>
-
+    <figure className="trade-figure" data-reveal>
       <div className="trade">
         <svg
           viewBox={`0 ${TOP} ${W} ${H}`}
@@ -53,16 +47,20 @@ export default function TradeDiagram() {
           aria-hidden="true"
           className="trade__svg"
         >
-          <rect x={FROM_X} y={TARGET} width={TO_X - FROM_X} height={ENTRY - TARGET} className="trade__reward" />
-          <rect x={FROM_X} y={ENTRY} width={TO_X - FROM_X} height={STOP - ENTRY} className="trade__risk" />
-          <line x1={FROM_X} y1={TARGET} x2={TO_X} y2={TARGET} className="trade__line trade__line--target" />
+          <rect x={FROM_X} y={TARGET} width={TO_X - FROM_X} height={ENTRY - TARGET} className="trade__zone-fill trade__zone-fill--reward" />
+          <rect x={FROM_X} y={ENTRY} width={TO_X - FROM_X} height={STOP - ENTRY} className="trade__zone-fill trade__zone-fill--risk" />
+          <line x1={FROM_X} y1={TARGET} x2={TO_X} y2={TARGET} className="trade__line trade__line--dashed" />
           <line x1={FROM_X} y1={ENTRY} x2={TO_X} y2={ENTRY} className="trade__line" />
-          <line x1={FROM_X} y1={STOP} x2={TO_X} y2={STOP} className="trade__line trade__line--stop" />
+          <line x1={FROM_X} y1={STOP} x2={TO_X} y2={STOP} className="trade__line trade__line--dashed" />
           {candles.map(([top, bottom, open, close], i) => {
             const x = 30 + i * 40
             const up = close < open
             return (
-              <g key={x} className={up ? 'candle candle--up' : 'candle candle--down'}>
+              <g
+                key={x}
+                className={up ? 'candle candle--up' : 'candle candle--down'}
+                style={{ '--i': i } as CSSProperties}
+              >
                 <line x1={x} y1={top} x2={x} y2={bottom} />
                 <rect x={x - 8} y={Math.min(open, close)} width="16" height={Math.abs(open - close)} />
               </g>
@@ -92,9 +90,10 @@ export default function TradeDiagram() {
         </span>
       </div>
 
-      <p className="chart__note">
-        Illustrative example. Not market data and not a recommendation.
-      </p>
+      <figcaption className="trade-figure__note">
+        Illustration of a planned trade: 1 of risk for 2 of reward. Not market data and not a
+        recommendation.
+      </figcaption>
     </figure>
   )
 }

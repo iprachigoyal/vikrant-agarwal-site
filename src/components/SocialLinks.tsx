@@ -40,9 +40,9 @@ export default function SocialLinks({ variant = 'list' }: Props) {
   }
 
   return (
-    <ul className="social-list">
+    <ul className="social-list stagger">
       {site.socials.map((s) => (
-        <li key={s.name}>
+        <li key={s.name} data-reveal>
           <a className="social" href={s.url || undefined} {...external(s.url)}>
             <span className="social__name">{s.name}</span>
             <span className="social__handle">{s.handle}</span>

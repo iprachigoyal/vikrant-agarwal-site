@@ -1,7 +1,6 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import Photo from '../components/Photo'
-import { RecoveryChart, StreakChart } from '../components/RiskCharts'
 import SocialLinks from '../components/SocialLinks'
 import TradeDiagram from '../components/TradeDiagram'
 import { site } from '../data/site'
@@ -36,18 +35,20 @@ export default function About() {
           </div>
           <SocialLinks variant="inline" />
         </div>
-        <Photo
-          id={site.heroImage.id}
-          alt={site.heroImage.alt}
-          sizes="(max-width: 900px) 100vw, 460px"
-          eager
-        />
+        <div className="photo-frame">
+          <Photo
+            id={site.heroImage.id}
+            alt={site.heroImage.alt}
+            sizes="(max-width: 900px) 100vw, 460px"
+            eager
+          />
+        </div>
       </section>
 
       <section aria-label="Highlights" className="container">
-        <dl className="stats">
+        <dl className="stats stagger">
           {site.stats.map((s) => (
-            <div key={s.label} className="stat">
+            <div key={s.label} className="stat" data-reveal>
               <dt className="stat__label">{s.label}</dt>
               <dd className="stat__value">{s.value}</dd>
             </div>
@@ -56,11 +57,11 @@ export default function About() {
       </section>
 
       <section id="about" className="container section split">
-        <div className="split__head">
+        <div className="split__head" data-reveal>
           <p className="eyebrow">About</p>
           <h2 className="title">The person behind the charts.</h2>
         </div>
-        <div className="split__body">
+        <div className="split__body" data-reveal>
           {site.about.paragraphs.map((p) => (
             <p key={p} className="body-lg">
               {p}
@@ -77,30 +78,18 @@ export default function About() {
         </div>
       </section>
 
-      <section id="risk" className="container section risk">
-        <div className="risk__head">
-          <p className="eyebrow">The math</p>
-          <h2 className="title">Why risk comes first.</h2>
-          <p className="lead">
-            Three pictures that explain most of my process. None of them needs a prediction.
-          </p>
-        </div>
-        <TradeDiagram />
-        <div className="risk__pair">
-          <RecoveryChart />
-          <StreakChart />
-        </div>
-      </section>
-
       <section id="approach" className="band">
-        <div className="container section split">
-          <div className="split__head">
-            <p className="eyebrow">Approach</p>
-            <h2 className="title">Four rules I don't break.</h2>
+        <div className="container section approach">
+          <div className="split">
+            <div className="split__head" data-reveal>
+              <p className="eyebrow">Approach</p>
+              <h2 className="title">Know the exit before the entry.</h2>
+            </div>
+            <TradeDiagram />
           </div>
-          <ol className="rules">
+          <ol className="rules stagger">
             {site.principles.map((p, i) => (
-              <li key={p.title} className="rule">
+              <li key={p.title} className="rule" data-reveal>
                 <span className="rule__num" aria-hidden="true">
                   {String(i + 1).padStart(2, '0')}
                 </span>
@@ -115,7 +104,7 @@ export default function About() {
       </section>
 
       <section id="connect" className="container section split">
-        <div className="split__head">
+        <div className="split__head" data-reveal>
           <p className="eyebrow">Connect</p>
           <h2 className="title">Follow the work.</h2>
         </div>
@@ -123,7 +112,7 @@ export default function About() {
       </section>
 
       <section className="container cta-wrap">
-        <div className="cta">
+        <div className="cta" data-reveal>
           <div>
             <h2 className="title">Have a question or a collaboration in mind?</h2>
             <p className="cta__text">
