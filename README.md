@@ -19,6 +19,10 @@ Everything about Vikrant lives in `src/data/site.ts`: name, role, headline, stat
 - **Photo**: the site uses one photo, in the hero. It is `heroImage` in `site.ts`, a free Unsplash photo served from Unsplash's CDN. To use your own, put the file in `public/images/` and set the id to its path (for example `/images/desk.jpg`).
 - **Accent colour**: change `--accent` in `src/index.css`.
 
+## Video clips
+
+The site can show short silent clips in four spots. `FLOW_PROMPTS.md` has the Google Flow prompts, the export step and the settings to switch each one on. Files go in `public/media/`.
+
 ## Motion
 
 All animation is CSS, in the "Motion" block at the end of `src/index.css`: hero entrance, scroll reveal, the trade diagram drawing itself, hover touches and a reading-progress line. To make an element rise in on scroll, add `data-reveal` to it; put `stagger` on the parent to sequence its children. Everything is switched off for visitors who have "reduce motion" turned on.
@@ -40,7 +44,8 @@ The form then POSTs `{ name, email, topic, message }` as JSON.
 ```
 src/
   data/site.ts          all content
-  components/           Header, Footer, Photo, SocialLinks, TradeDiagram
+  components/           Header, Footer, Photo, Clip, SocialLinks, TradeDiagram
+  lib/asset.ts          URL helpers for images and /public files
   pages/                About, Contact
   index.css             design tokens and styles
 ```

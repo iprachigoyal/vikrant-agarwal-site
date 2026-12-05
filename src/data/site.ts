@@ -24,6 +24,15 @@ export const site = {
     alt: 'A monitor showing a price chart on a tidy desk',
   },
 
+  // Optional video clips (see FLOW_PROMPTS.md). Put the files in /public/media
+  // and set the paths here. An empty string keeps that spot as it is.
+  media: {
+    heroVideo: '', // '/media/hero.mp4' replaces the hero photo
+    aboutVideo: '', // '/media/journal.mp4' appears under the About heading
+    approachVideo: '', // '/media/charts.mp4' appears under the Approach heading
+    ctaVideo: '', // '/media/city.mp4' plays behind the dark call-to-action
+  },
+
   // Only real, verifiable numbers. Remove an item if there is nothing to show.
   stats: [
     { value: '[X] yrs', label: 'in the markets' },

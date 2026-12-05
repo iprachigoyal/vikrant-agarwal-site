@@ -1,9 +1,11 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import Clip from '../components/Clip'
 import Photo from '../components/Photo'
 import SocialLinks from '../components/SocialLinks'
 import TradeDiagram from '../components/TradeDiagram'
 import { site } from '../data/site'
+import { imageUrl } from '../lib/asset'
 
 export default function About() {
   useEffect(() => {
@@ -11,6 +13,7 @@ export default function About() {
   }, [])
 
   const [before, highlight, after] = site.headline
+  const { media } = site
 
   return (
     <>
@@ -36,12 +39,21 @@ export default function About() {
           <SocialLinks variant="inline" />
         </div>
         <div className="photo-frame">
-          <Photo
-            id={site.heroImage.id}
-            alt={site.heroImage.alt}
-            sizes="(max-width: 900px) 100vw, 460px"
-            eager
-          />
+          {media.heroVideo ? (
+            <Clip
+              src={media.heroVideo}
+              poster={imageUrl(site.heroImage.id)}
+              label={site.heroImage.alt}
+              className="photo"
+            />
+          ) : (
+            <Photo
+              id={site.heroImage.id}
+              alt={site.heroImage.alt}
+              sizes="(max-width: 900px) 100vw, 460px"
+              eager
+            />
+          )}
         </div>
       </section>
 
@@ -60,6 +72,7 @@ export default function About() {
         <div className="split__head" data-reveal>
           <p className="eyebrow">About</p>
           <h2 className="title">The person behind the charts.</h2>
+          {media.aboutVideo && <Clip src={media.aboutVideo} />}
         </div>
         <div className="split__body" data-reveal>
           {site.about.paragraphs.map((p) => (
@@ -84,6 +97,7 @@ export default function About() {
             <div className="split__head" data-reveal>
               <p className="eyebrow">Approach</p>
               <h2 className="title">Know the exit before the entry.</h2>
+              {media.approachVideo && <Clip src={media.approachVideo} />}
             </div>
             <TradeDiagram />
           </div>
@@ -112,7 +126,8 @@ export default function About() {
       </section>
 
       <section className="container cta-wrap">
-        <div className="cta" data-reveal>
+        <div className={media.ctaVideo ? 'cta cta--media' : 'cta'} data-reveal>
+          {media.ctaVideo && <Clip src={media.ctaVideo} className="cover-bg" />}
           <div>
             <h2 className="title">Have a question or a collaboration in mind?</h2>
             <p className="cta__text">
