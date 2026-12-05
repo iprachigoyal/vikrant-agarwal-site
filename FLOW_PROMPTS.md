@@ -43,6 +43,12 @@ ffmpeg -i input.mp4 -an -vf "scale=1280:-2" -c:v libx264 -crf 26 -pix_fmt yuv420
 
 For the portrait hero clip use `scale=-2:1280` instead.
 
+Also save the first frame next to it with the same name, so something shows while the video loads:
+
+```bash
+ffmpeg -i input.mp4 -frames:v 1 -q:v 4 public/media/hero.jpg
+```
+
 Then in `src/data/site.ts`:
 
 ```ts

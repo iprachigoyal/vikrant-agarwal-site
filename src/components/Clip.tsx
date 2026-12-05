@@ -4,7 +4,7 @@ import { asset } from '../lib/asset'
 type Props = {
   /** Path of a video in /public, for example "/media/hero.mp4". */
   src: string
-  /** Image shown until the video loads. */
+  /** Image shown until the video loads. Defaults to a .jpg with the same name as the video. */
   poster?: string
   /** Describes the clip for screen readers. Leave out for pure decoration. */
   label?: string
@@ -37,7 +37,7 @@ export default function Clip({ src, poster, label, className = 'clip' }: Props) 
       ref={ref}
       className={className}
       src={asset(src)}
-      poster={poster}
+      poster={poster ?? asset(src.replace(/\.\w+$/, '.jpg'))}
       muted
       loop
       playsInline

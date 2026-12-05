@@ -29,7 +29,7 @@ export const site = {
   media: {
     heroVideo: '', // '/media/hero.mp4' replaces the hero photo
     aboutVideo: '', // '/media/journal.mp4' appears under the About heading
-    approachVideo: '', // '/media/charts.mp4' appears under the Approach heading
+    approachVideo: '/media/charts.mp4', // '/media/charts.mp4' appears under the Approach heading
     ctaVideo: '', // '/media/city.mp4' plays behind the dark call-to-action
   },
 
