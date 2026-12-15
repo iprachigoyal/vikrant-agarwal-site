@@ -1,12 +1,18 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { site } from '../data/site'
 
+const links = [
+  { to: '/', label: 'Home', end: true },
+  { to: '/about', label: 'About Me' },
+  { to: '/insights', label: 'Trading Insights' },
+  { to: '/resources', label: 'Other Resources' },
+]
+
 export default function Header() {
   const ref = useRef<HTMLElement>(null)
-
-  // Publish the header's height as --header-h, so the scroll story can sit
-  // underneath it and still fill the screen exactly.
+  const [open, setOpen] = useState(false)
+  // Publish the header's height as --header-h for anchor offsets.
   useEffect(() => {
     const header = ref.current
     if (!header) return
@@ -21,22 +27,31 @@ export default function Header() {
   return (
     <header ref={ref} className="site-header">
       <div className="container site-header__inner">
-        <Link to="/" className="brand">
+        <Link to="/" className="brand" onClick={() => setOpen(false)}>
           <span className="brand__mark" aria-hidden="true">
-            {site.initials}
+            {site.initials}.
           </span>
-          <span className="brand__name">{site.name}</span>
+          <span className="brand__text">
+            <span className="brand__name">{site.name}</span>
+            <span className="brand__role">{site.role}</span>
+          </span>
         </Link>
-        <nav aria-label="Primary" className="nav">
-          <NavLink to="/" end className="nav__link">
-            About
-          </NavLink>
-          <NavLink to="/contact" className="nav__link">
-            Contact
-          </NavLink>
-          <Link to="/contact" className="btn btn--primary btn--sm">
-            Get in touch
-          </Link>
+        <button
+          type="button"
+          className="nav-toggle"
+          aria-expanded={open}
+          aria-controls="primary-nav"
+          onClick={() => setOpen((o) => !o)}
+        >
+          <span className="visually-hidden">Menu</span>
+          <span aria-hidden="true" />
+        </button>
+        <nav id="primary-nav" aria-label="Primary" className={open ? 'nav is-open' : 'nav'}>
+          {links.map((l) => (
+            <NavLink key={l.to} to={l.to} end={l.end} className="nav__link" onClick={() => setOpen(false)}>
+              {l.label}
+            </NavLink>
+          ))}
         </nav>
       </div>
     </header>

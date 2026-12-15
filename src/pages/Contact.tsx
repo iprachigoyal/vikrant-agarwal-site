@@ -1,6 +1,8 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useState, type FormEvent } from 'react'
+import PageHead from '../components/PageHead'
 import SocialLinks from '../components/SocialLinks'
 import { site } from '../data/site'
+import { useTitle } from '../lib/useTitle'
 
 type Status = 'idle' | 'sending' | 'sent' | 'error'
 
@@ -8,9 +10,7 @@ export default function Contact() {
   const [status, setStatus] = useState<Status>('idle')
   const { contact } = site
 
-  useEffect(() => {
-    document.title = `${site.name} | Contact`
-  }, [])
+  useTitle('Contact')
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -42,13 +42,11 @@ export default function Contact() {
 
   return (
     <>
-      <section className="container page-head">
-        <p className="eyebrow">Contact</p>
-        <h1 className="display">Let's talk markets.</h1>
-        <p className="lead">
-          For workshops, speaking requests and partnerships, send a note. I read every message.
-        </p>
-      </section>
+      <PageHead
+        eyebrow="Contact"
+        title="Say hello."
+        lead="Questions about an article, a resource worth adding, or just a note. I read every message."
+      />
 
       <section className="container contact">
         <div className="contact__info" data-reveal>
@@ -64,10 +62,6 @@ export default function Contact() {
                   '[EMAIL ADDRESS]'
                 )}
               </dd>
-            </div>
-            <div className="details__row">
-              <dt>Phone / WhatsApp</dt>
-              <dd>{contact.phone}</dd>
             </div>
             <div className="details__row">
               <dt>Based in</dt>

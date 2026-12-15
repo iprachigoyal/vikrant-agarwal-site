@@ -1,7 +1,5 @@
 import { site } from '../data/site'
 
-type Props = { variant?: 'list' | 'inline' }
-
 const Arrow = () => (
   <svg
     className="social__arrow"
@@ -21,24 +19,7 @@ function external(url: string) {
   return url ? { target: '_blank', rel: 'noopener noreferrer' } : {}
 }
 
-export default function SocialLinks({ variant = 'list' }: Props) {
-  if (variant === 'inline') {
-    return (
-      <div className="follow">
-        <span className="follow__label">Follow</span>
-        <ul className="follow__links" aria-label="Social profiles">
-          {site.socials.map((s) => (
-            <li key={s.name}>
-              <a href={s.url || '#connect'} {...external(s.url)}>
-                {s.name}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-    )
-  }
-
+export default function SocialLinks() {
   return (
     <ul className="social-list stagger">
       {site.socials.map((s) => (
