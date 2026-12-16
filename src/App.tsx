@@ -7,6 +7,7 @@ import Footer from './components/Footer'
 import About from './pages/About'
 import Article from './pages/Article'
 import Contact from './pages/Contact'
+import Disclaimer from './pages/Disclaimer'
 import Home from './pages/Home'
 import Insights from './pages/Insights'
 import Resources from './pages/Resources'
@@ -92,6 +93,7 @@ export default function App() {
           <Route path="/insights" element={<Insights />} />
           <Route path="/insights/:slug" element={<Article />} />
           <Route path="/resources" element={<Resources />} />
+          <Route path="/disclaimer" element={<Disclaimer />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

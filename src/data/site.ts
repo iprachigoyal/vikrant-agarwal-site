@@ -213,8 +213,54 @@ export const site = {
   },
 
   legal: {
-    disclaimer:
-      'For informational and educational purposes only. Nothing here constitutes an investment recommendation. Trading involves risk.',
-    sebi: '[Not SEBI registered / REG. NUMBER]',
+    // [CONFIRM] Keep this line only if Vikrant is not SEBI registered. If he is,
+    // replace it with his registration type and number.
+    sebiStatus:
+      'I am not registered with SEBI as an Investment Adviser or a Research Analyst.',
+    // Short version, shown at the bottom of every page.
+    summary: [
+      'All content on this website is for educational and informational purposes only.',
+      'Nothing here is investment advice or a recommendation to buy, sell or hold any security.',
+      'Investments in the securities market are subject to market risks. Read all related documents carefully before investing.',
+    ],
+    // Full version, on the Disclaimer page.
+    sections: [
+      {
+        title: 'Educational purpose only',
+        body: 'Everything on this website, including articles, charts, examples, resources and links, is shared for educational and informational purposes only. It reflects my personal views and experiences as a trader and is meant to encourage independent thinking.',
+      },
+      {
+        title: 'Not investment advice',
+        body: 'Nothing on this website is investment, financial, tax or legal advice, and nothing here is a recommendation or solicitation to buy, sell or hold any security or derivative. Any stock, index or chart mentioned is used only as an example to explain a concept.',
+      },
+      {
+        title: 'Registration',
+        body: '{sebi} I do not provide trading tips, calls, portfolio management or any paid advisory service.',
+      },
+      {
+        title: 'Market risk',
+        body: 'Trading and investing in the securities market involve substantial risk, including the loss of your entire capital. Trading in derivatives (futures and options) carries a higher level of risk. Past performance is not indicative of future results, and no method or strategy guarantees profits.',
+      },
+      {
+        title: 'Do your own research',
+        body: 'You are solely responsible for your own investment and trading decisions. Please do your own research and consult a SEBI registered Investment Adviser before acting on anything you read here.',
+      },
+      {
+        title: 'No liability',
+        body: 'While I try to keep the information accurate and up to date, I make no guarantees about its completeness or accuracy. I am not liable for any loss or damage arising directly or indirectly from the use of this website or its content.',
+      },
+      {
+        title: 'Personal positions',
+        body: 'I may or may not hold positions in securities discussed on this website, at the time of writing or later. Mentions are not an indication of my current holdings.',
+      },
+      {
+        title: 'External links',
+        body: 'This website links to books, traders and websites run by others. I have no control over their content and do not endorse any product or service they offer.',
+      },
+      {
+        title: 'Beware of impersonation',
+        body: 'I never ask for money, deposits, login details or OTPs, and I do not run paid tip groups. Anyone doing so in my name is not me. Please report such accounts.',
+      },
+    ],
   },
 }
