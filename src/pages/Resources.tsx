@@ -1,14 +1,16 @@
 import Filters from '../components/Filters'
 import PageHead from '../components/PageHead'
 import ResourceCard from '../components/ResourceCard'
-import { resourceKinds, site } from '../data/site'
+import { resourceKinds } from '../data/site'
+import { useResources } from '../lib/resources'
 import { useFilter } from '../lib/useFilter'
 import { useTitle } from '../lib/useTitle'
 
 export default function Resources() {
   useTitle('Other Resources')
   const [active, setActive] = useFilter(resourceKinds)
-  const shown = active ? site.resources.filter((r) => r.kind === active) : site.resources
+  const { data: resources, loading } = useResources()
+  const shown = active ? resources.filter((r) => r.kind === active) : resources
 
   return (
     <>
@@ -20,6 +22,7 @@ export default function Resources() {
       <section className="container section--list">
         <Filters label="Filter by type" options={resourceKinds} active={active} onChange={setActive} />
         <div className="cards" key={active ?? 'all'}>
+          {loading && <p className="admin-muted">Loading…</p>}
           {shown.map((r) => (
             <ResourceCard key={r.title + r.kind} resource={r} />
           ))}

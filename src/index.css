@@ -1282,11 +1282,74 @@ a:hover .arrow,
   color: var(--accent);
 }
 
-.admin-table__actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 18px;
+.admin-table__sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.admin-table__order {
   white-space: nowrap;
+}
+
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.icon-button + .icon-button {
+  margin-left: 4px;
+}
+
+.icon-button:hover:not(:disabled) {
+  border-color: var(--ink);
+}
+
+.icon-button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* Articles / Other resources switch at the top of the admin */
+.admin-tabs {
+  display: flex;
+  gap: 28px;
+  margin: -12px 0 32px;
+  border-bottom: 1px solid var(--line);
+}
+
+.admin-tabs__link {
+  margin-bottom: -1px;
+  padding: 10px 0 12px;
+  border-bottom: 2px solid transparent;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.admin-tabs__link:hover {
+  color: var(--ink);
+}
+
+.admin-tabs__link.is-active {
+  border-bottom-color: var(--accent);
+  color: var(--ink);
+}
+
+.admin-table__actions {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.admin-table__actions > * + * {
+  margin-left: 18px;
 }
 
 .badge {
@@ -1569,9 +1632,14 @@ code {
     grid-column: 1 / -1;
   }
 
+  .admin-table td.admin-table__order {
+    grid-column: auto;
+    order: 1;
+  }
+
   .admin-table__actions {
     grid-column: 1 / -1;
-    justify-content: flex-start;
+    text-align: left;
   }
 }
 

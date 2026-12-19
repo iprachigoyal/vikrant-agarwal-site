@@ -40,14 +40,19 @@ Articles live in a free [Supabase](https://supabase.com) database. Vikrant signs
    ```
    A signed-in account that is not on this list can see the admin page but cannot change anything; the database refuses it.
 6. **Picture uploads:** in *SQL Editor*, paste all of `supabase/storage.sql` and run it. This creates the public `article-media` folder that only admins can upload to.
-7. **Password reset links:** *Authentication > URL Configuration*. Set *Site URL* to the live site address, and add `<site address>/admin` under *Redirect URLs*.
-8. **Connect the site:** *Project Settings > API*, copy the **Project URL** and the **anon / publishable key**. In GitHub open *Settings > Secrets and variables > Actions > Variables* and add:
+7. **Other Resources list:** in *SQL Editor*, paste all of `supabase/resources.sql` and run it. This creates the `resources` table with the current books, traders and websites, so the admin can add, edit, reorder, hide and delete them. Until it is run, the site shows the list in `src/data/site.ts`.
+8. **Password reset links:** *Authentication > URL Configuration*. Set *Site URL* to the live site address, and add `<site address>/admin` under *Redirect URLs*.
+9. **Connect the site:** *Project Settings > API*, copy the **Project URL** and the **anon / publishable key**. In GitHub open *Settings > Secrets and variables > Actions > Variables* and add:
    - `VITE_SUPABASE_URL` = the Project URL
    - `VITE_SUPABASE_ANON_KEY` = the anon / publishable key
 
    Then re-run the "Deploy to GitHub Pages" workflow (or push to `main`). For local work, put the same two lines in `.env.local` (see `.env.example`).
 
 The anon key is meant to be public: it is built into the site, and the rules in `schema.sql` decide what it can do (read published articles only). Never put the `service_role` / secret key in the site or in GitHub variables.
+
+### Other Resources
+
+In the admin, the *Other resources* tab lists every book, trader and website. Each can be edited, moved up or down, hidden (without deleting) or deleted. For a book, paste its Amazon page (open it on amazon.in and copy the address); if you do not have it yet, the editor can fill in an Amazon search for the title instead.
 
 ### Writing
 
