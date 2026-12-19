@@ -1421,8 +1421,8 @@ a:hover .arrow,
   z-index: 2;
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 10px;
-  padding: 8px;
+  gap: 4px 8px;
+  padding: 6px 8px;
   border-bottom: 1px solid var(--line);
   border-radius: var(--radius) var(--radius) 0 0;
   background: var(--surface);
@@ -1431,7 +1431,7 @@ a:hover .arrow,
 .rich-editor__group {
   display: flex;
   gap: 2px;
-  padding-right: 10px;
+  padding-right: 8px;
   border-right: 1px solid var(--line);
 }
 
@@ -1441,9 +1441,11 @@ a:hover .arrow,
 }
 
 .rich-editor__tool {
-  min-width: 34px;
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
   height: 34px;
-  padding: 0 9px;
+  padding: 0;
   border: 1px solid transparent;
   border-radius: 6px;
   background: transparent;
@@ -1461,6 +1463,16 @@ a:hover .arrow,
   border-color: var(--accent);
   background: rgb(154 86 57 / 0.1);
   color: var(--accent-ink);
+}
+
+.rich-editor__tool .spin {
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .rich-editor__tool:disabled {

@@ -4,6 +4,28 @@ import { Placeholder } from '@tiptap/extensions'
 import { EditorContent, useEditor, type Editor } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
 import { marked } from 'marked'
+import {
+  Bold,
+  Code,
+  Heading2,
+  Heading3,
+  ImagePlus,
+  ImageUp,
+  Italic,
+  Link,
+  List,
+  ListOrdered,
+  LoaderCircle,
+  Minus,
+  Redo2,
+  RemoveFormatting,
+  SquarePlay,
+  Strikethrough,
+  TextQuote,
+  Underline,
+  Undo2,
+  type LucideIcon,
+} from 'lucide-react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { uploadImage } from '../lib/media'
 
@@ -136,68 +158,68 @@ export default function RichEditor({ id, value, onChange }: Props) {
       <div className="rich-editor__toolbar" role="toolbar" aria-label="Formatting">
         <Group>
           <Tool label="Undo" onClick={() => chain().undo().run()} disabled={!editor.can().undo()}>
-            ↶
+            <Icon of={Undo2} />
           </Tool>
           <Tool label="Redo" onClick={() => chain().redo().run()} disabled={!editor.can().redo()}>
-            ↷
+            <Icon of={Redo2} />
           </Tool>
         </Group>
         <Group>
           <Tool label="Heading" active={editor.isActive('heading', { level: 2 })} onClick={() => chain().toggleHeading({ level: 2 }).run()}>
-            H2
+            <Icon of={Heading2} />
           </Tool>
           <Tool label="Subheading" active={editor.isActive('heading', { level: 3 })} onClick={() => chain().toggleHeading({ level: 3 }).run()}>
-            H3
+            <Icon of={Heading3} />
           </Tool>
         </Group>
         <Group>
           <Tool label="Bold (Ctrl+B)" active={editor.isActive('bold')} onClick={() => chain().toggleBold().run()}>
-            <b>B</b>
+            <Icon of={Bold} />
           </Tool>
           <Tool label="Italic (Ctrl+I)" active={editor.isActive('italic')} onClick={() => chain().toggleItalic().run()}>
-            <i>I</i>
+            <Icon of={Italic} />
           </Tool>
           <Tool label="Underline (Ctrl+U)" active={editor.isActive('underline')} onClick={() => chain().toggleUnderline().run()}>
-            <u>U</u>
+            <Icon of={Underline} />
           </Tool>
           <Tool label="Strikethrough" active={editor.isActive('strike')} onClick={() => chain().toggleStrike().run()}>
-            <s>S</s>
+            <Icon of={Strikethrough} />
           </Tool>
           <Tool label="Highlight as code" active={editor.isActive('code')} onClick={() => chain().toggleCode().run()}>
-            {'</>'}
+            <Icon of={Code} />
           </Tool>
         </Group>
         <Group>
           <Tool label="Bullet list" active={editor.isActive('bulletList')} onClick={() => chain().toggleBulletList().run()}>
-            • List
+            <Icon of={List} />
           </Tool>
           <Tool label="Numbered list" active={editor.isActive('orderedList')} onClick={() => chain().toggleOrderedList().run()}>
-            1. List
+            <Icon of={ListOrdered} />
           </Tool>
           <Tool label="Quote" active={editor.isActive('blockquote')} onClick={() => chain().toggleBlockquote().run()}>
-            “ Quote
+            <Icon of={TextQuote} />
           </Tool>
           <Tool label="Divider line" onClick={() => chain().setHorizontalRule().run()}>
-            ―
+            <Icon of={Minus} />
           </Tool>
         </Group>
         <Group>
           <Tool label="Link" active={editor.isActive('link')} onClick={setLink}>
-            Link
+            <Icon of={Link} />
           </Tool>
-          <Tool label="Upload a picture" onClick={() => fileRef.current?.click()} disabled={uploading}>
-            {uploading ? 'Uploading…' : 'Picture'}
+          <Tool label={uploading ? 'Uploading picture…' : 'Upload a picture'} onClick={() => fileRef.current?.click()} disabled={uploading}>
+            {uploading ? <Icon of={LoaderCircle} spin /> : <Icon of={ImageUp} />}
           </Tool>
-          <Tool label="Picture from a link" onClick={imageFromLink}>
-            Picture link
+          <Tool label="Picture from a web address" onClick={imageFromLink}>
+            <Icon of={ImagePlus} />
           </Tool>
           <Tool label="YouTube video" onClick={addVideo}>
-            Video
+            <Icon of={SquarePlay} />
           </Tool>
         </Group>
         <Group>
           <Tool label="Clear formatting" onClick={() => chain().unsetAllMarks().clearNodes().run()}>
-            Clear
+            <Icon of={RemoveFormatting} />
           </Tool>
         </Group>
         <input
@@ -227,6 +249,10 @@ export default function RichEditor({ id, value, onChange }: Props) {
 // so the next thing typed or inserted does not replace the picture.
 function insertBlock(editor: Editor, node: { type: string; attrs: Record<string, string> }) {
   editor.chain().focus().insertContent([node, { type: 'paragraph' }]).run()
+}
+
+function Icon({ of: Glyph, spin }: { of: LucideIcon; spin?: boolean }) {
+  return <Glyph size={18} strokeWidth={1.75} aria-hidden="true" className={spin ? 'spin' : undefined} />
 }
 
 function Group({ children }: { children: ReactNode }) {
