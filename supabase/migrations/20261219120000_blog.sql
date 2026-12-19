@@ -1,4 +1,5 @@
--- Run this once in the Supabase dashboard: SQL Editor > New query > paste > Run.
+-- Migration 1: the blog. Applied by the "Database migrations" GitHub Action
+-- (or by hand in the SQL Editor). Safe to run again.
 -- It creates the blog table, locks it down, and seeds the six sample articles.
 
 -- 1. Who may edit. Add Vikrant's user id here after creating his login (see README).

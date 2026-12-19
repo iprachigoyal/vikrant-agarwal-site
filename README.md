@@ -30,25 +30,46 @@ Articles live in a free [Supabase](https://supabase.com) database. Vikrant signs
 ### One-time setup
 
 1. **Create a project** at supabase.com (free plan). Pick a region close to India, such as Mumbai.
-2. **Create the tables:** in the dashboard open *SQL Editor*, paste all of `supabase/schema.sql`, and run it. This creates the `insights` and `admins` tables, the access rules, and the six sample articles.
-3. **Turn off public sign-ups:** *Authentication > Sign In / Providers*, switch off "Allow new users to sign up". Only people you add can log in.
-4. **Create Vikrant's login:** *Authentication > Users > Add user > Create new user*. Enter his email and a strong password, and tick "Auto Confirm User".
-5. **Make someone an admin:** in *SQL Editor*, run (with his email):
+2. **Connect the site:** *Project Settings > API*, copy the **Project URL** and the **anon / publishable key**. In GitHub open *Settings > Secrets and variables > Actions > Variables* and add:
+   - `VITE_SUPABASE_URL` = the Project URL
+   - `VITE_SUPABASE_ANON_KEY` = the anon / publishable key
+
+   For local work, put the same two lines in `.env.local` (see `.env.example`).
+3. **Let GitHub run the database migrations:** in the same GitHub page, under the **Secrets** tab (not Variables), add:
+   - `SUPABASE_ACCESS_TOKEN` = a personal access token from [supabase.com/dashboard/account/tokens](https://supabase.com/dashboard/account/tokens)
+   - `SUPABASE_DB_PASSWORD` = the database password you chose when creating the project (reset it under *Project Settings > Database* if you have lost it)
+
+   Then open *Actions > Database migrations > Run workflow*. It creates every table, rule and the picture folder (see "Database migrations" below). It also runs by itself whenever a new migration reaches `main`.
+4. **Turn off public sign-ups:** *Authentication > Sign In / Providers*, switch off "Allow new users to sign up". Only people you add can log in.
+5. **Create Vikrant's login:** *Authentication > Users > Add user > Create new user*. Enter his email and a strong password, and tick "Auto Confirm User".
+6. **Make someone an admin:** in *SQL Editor*, run (with his email):
    ```sql
    insert into public.admins (user_id)
    select id from auth.users where email = 'vikrant@example.com';
    ```
-   A signed-in account that is not on this list can see the admin page but cannot change anything; the database refuses it.
-6. **Picture uploads:** in *SQL Editor*, paste all of `supabase/storage.sql` and run it. This creates the public `article-media` folder that only admins can upload to.
-7. **Other Resources list:** in *SQL Editor*, paste all of `supabase/resources.sql` and run it. This creates the `resources` table with the current books, traders and websites, so the admin can add, edit, reorder, hide and delete them. Until it is run, the site shows the list in `src/data/site.ts`.
-8. **Password reset links:** *Authentication > URL Configuration*. Set *Site URL* to the live site address, and add `<site address>/admin` under *Redirect URLs*.
-9. **Connect the site:** *Project Settings > API*, copy the **Project URL** and the **anon / publishable key**. In GitHub open *Settings > Secrets and variables > Actions > Variables* and add:
-   - `VITE_SUPABASE_URL` = the Project URL
-   - `VITE_SUPABASE_ANON_KEY` = the anon / publishable key
+   A signed-in account that is not on this list can see the admin page but cannot change anything; the database refuses it. (This is data, not structure, so it stays a one-off command rather than a migration.)
+7. **Password reset links:** *Authentication > URL Configuration*. Set *Site URL* to the live site address, and add `<site address>/admin` under *Redirect URLs*.
+8. Re-run the "Deploy to GitHub Pages" workflow (or push to `main`) so the site picks up the variables.
 
-   Then re-run the "Deploy to GitHub Pages" workflow (or push to `main`). For local work, put the same two lines in `.env.local` (see `.env.example`).
+The anon key is meant to be public: it is built into the site, and the access rules in the migrations decide what it can do (read published articles only). Never put the `service_role` / secret key in the site or in GitHub variables. The access token and database password go only in GitHub **Secrets**.
 
-The anon key is meant to be public: it is built into the site, and the rules in `schema.sql` decide what it can do (read published articles only). Never put the `service_role` / secret key in the site or in GitHub variables.
+### Database migrations
+
+Every change to the database lives in `supabase/migrations/` as a numbered SQL file, applied in order:
+
+- `20261219120000_blog.sql`: the `insights` and `admins` tables, access rules and the six sample articles.
+- `20261219120100_article_media.sql`: the public `article-media` picture folder that only admins can upload to.
+- `20261219120200_resources.sql`: the `resources` table with the current books, traders and websites. Until it has run, the site shows the list in `src/data/site.ts`.
+
+The "Database migrations" workflow (`.github/workflows/db-migrate.yml`) uses the Supabase CLI to apply any file the project has not had yet, and Supabase records which ones have run, so each runs once. If the two secrets are missing the workflow skips with a warning instead of failing.
+
+To change the database, never edit a migration that has already run. Add a new file instead:
+
+```
+npx supabase migration new add_something   # creates supabase/migrations/<timestamp>_add_something.sql
+```
+
+Write the SQL in it, commit, and merge to `main`. The files are written so they are safe to run again, so they can also be pasted into the dashboard's *SQL Editor* by hand if needed.
 
 ### Other Resources
 
@@ -83,8 +104,10 @@ src/
   lib/                  supabase, insights (data + admin actions), auth, useTitle, useFilter, asset
   pages/                Home, About, Insights, Article, Resources, Disclaimer, Contact
   pages/admin/          sign-in, article list, editor (loaded only on /admin)
-supabase/schema.sql     database tables and access rules
   index.css             theme and styles
+supabase/
+  migrations/           database tables, access rules and storage, in order
+  config.jsonc          Supabase CLI settings
 ```
 
 ## Deploying

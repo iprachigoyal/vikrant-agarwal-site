@@ -1,4 +1,4 @@
--- Run this once, after schema.sql: SQL Editor > New query > paste > Run.
+-- Migration 2: picture uploads for articles. Safe to run again.
 -- It creates a public folder for pictures used in articles. Anyone can view
 -- them (they appear on the site); only admins can upload, replace or delete.
 

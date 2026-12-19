@@ -1,4 +1,4 @@
--- Run this once, after schema.sql: SQL Editor > New query > paste > Run.
+-- Migration 3: the Other Resources list. Safe to run again.
 -- It creates the "Other Resources" list (books, traders, websites), locks it
 -- down like the articles, and adds the current eight resources.
 
@@ -31,6 +31,9 @@ drop trigger if exists resources_touch on public.resources;
 create trigger resources_touch
   before insert or update on public.resources
   for each row execute function public.resources_touch();
+
+grant select on public.resources to anon, authenticated;
+grant insert, update, delete on public.resources to authenticated;
 
 -- Visitors see published resources; only admins see hidden ones or change anything.
 alter table public.resources enable row level security;

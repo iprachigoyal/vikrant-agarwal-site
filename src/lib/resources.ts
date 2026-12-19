@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { site, type Resource, type ResourceKind } from '../data/site'
 import { supabase } from './supabase'
 
-// "Other Resources" live in the Supabase `resources` table (supabase/resources.sql).
+// "Other Resources" live in the Supabase `resources` table (supabase/migrations/*_resources.sql).
 // Until that table exists, or without Supabase, the list in site.ts is shown.
 
 export type ResourceRow = Resource & {
@@ -71,7 +71,7 @@ function db() {
 function explain(error: { message: string; code?: string } | null): never | void {
   if (!error) return
   if (tableMissing(error.code)) {
-    throw new Error('The resources list is not set up yet. Run supabase/resources.sql in Supabase.')
+    throw new Error('The resources list is not set up yet. Run the database migrations (see the README).')
   }
   if (error.code === '42501') throw new Error('This account is not allowed to make changes.')
   if (error.code === '23514') throw new Error('Check the link: it must start with https://')

@@ -1,7 +1,7 @@
 import { supabase } from './supabase'
 
 // Pictures for articles live in the public "article-media" bucket
-// (created by supabase/storage.sql). Only admins can upload.
+// (created by supabase/migrations/*_article_media.sql). Only admins can upload.
 const BUCKET = 'article-media'
 const MAX_BYTES = 5 * 1024 * 1024
 const TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif']
@@ -18,7 +18,7 @@ export async function uploadImage(file: File): Promise<string> {
     .upload(path, file, { cacheControl: '31536000', contentType: file.type })
   if (error) {
     if (/bucket not found/i.test(error.message)) {
-      throw new Error('Picture uploads are not set up yet. Run supabase/storage.sql in Supabase.')
+      throw new Error('Picture uploads are not set up yet. Run the database migrations (see the README).')
     }
     throw new Error(error.message)
   }
