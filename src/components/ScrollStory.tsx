@@ -176,7 +176,7 @@ export default function ScrollStory() {
   return (
     <section
       ref={sectionRef}
-      className={pinned ? 'story' : 'story story--static'}
+      className={pinned ? 'story' : showChart ? 'story story--static' : 'story story--static story--light'}
       style={pinned ? { height: `calc(100svh + ${steps * 70}vh)` } : undefined}
       aria-label="Introduction"
     >
