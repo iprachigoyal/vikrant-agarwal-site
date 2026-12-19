@@ -1773,6 +1773,26 @@ code {
   }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .price-chart__line {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: draw 1.8s cubic-bezier(0.4, 0, 0.2, 1) 0.3s forwards;
+  }
+
+  .price-chart__area,
+  .price-chart__level,
+  .price-chart__dot {
+    animation: appear 0.8s ease 1.4s both;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
 @keyframes page-in {
   from {
     opacity: 0;
@@ -1921,6 +1941,71 @@ code {
 
 .story--light .story__panel {
   border-top-color: var(--line-strong);
+}
+
+/* The price sketch beside the intro (wider screens only). It sits straight
+   on the page, with no card around it. */
+.story__art {
+  display: none;
+}
+
+@media (min-width: 901px) {
+  .story--light .story__panel--intro {
+    grid-column: 1 / 3;
+  }
+
+  .story--light .story__art {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    grid-column: 3 / 5;
+    align-self: center;
+    margin: 0 0 clamp(24px, 4vw, 48px);
+  }
+}
+
+.price-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.price-chart__line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.price-chart__level line {
+  stroke: var(--line-strong);
+  stroke-width: 1;
+  stroke-dasharray: 4 5;
+}
+
+.price-chart__level text {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  fill: var(--muted);
+}
+
+.price-chart__level--target line {
+  stroke: var(--accent);
+  opacity: 0.6;
+}
+
+.price-chart__level--target text {
+  fill: var(--accent);
+}
+
+.price-chart__dot {
+  fill: var(--bg);
+  stroke: var(--accent);
+  stroke-width: 2.5;
 }
 
 @media (max-width: 900px) {

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Arrow from './Arrow'
+import PriceChart from './PriceChart'
 import { site } from '../data/site'
 import { asset } from '../lib/asset'
 
@@ -210,6 +211,14 @@ export default function ScrollStory() {
               </Link>
             </div>
           </div>
+
+          {/* With no video behind the intro, a price sketch fills the space beside it. */}
+          {!showChart && (
+            <figure className="story__art" aria-hidden="true">
+              <PriceChart />
+              <figcaption className="micro">Illustration · not market data</figcaption>
+            </figure>
+          )}
 
           {rules.map((rule, i) => (
             <div key={rule.title} className={panelClass(i + 1)}>
