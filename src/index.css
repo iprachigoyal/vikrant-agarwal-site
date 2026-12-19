@@ -1774,29 +1774,22 @@ code {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .candle {
-    animation: candle-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-    transform-box: fill-box;
-    transform-origin: center bottom;
+  .price-chart__line {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: draw 1.8s cubic-bezier(0.4, 0, 0.2, 1) 0.3s forwards;
   }
 
-  .candle-chart__avg,
-  .candle-chart__base,
-  .candle-chart__label {
-    animation: appear 0.8s ease 1.3s both;
+  .price-chart__area,
+  .price-chart__level,
+  .price-chart__dot {
+    animation: appear 0.8s ease 1.4s both;
   }
 }
 
 @keyframes appear {
   from {
     opacity: 0;
-  }
-}
-
-@keyframes candle-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px) scaleY(0.4);
   }
 }
 
@@ -1950,7 +1943,8 @@ code {
   border-top-color: var(--line-strong);
 }
 
-/* The candlestick sketch beside the intro (wider screens only). */
+/* The price sketch beside the intro (wider screens only). It sits straight
+   on the page, with no card around it. */
 .story__art {
   display: none;
 }
@@ -1963,73 +1957,55 @@ code {
   .story--light .story__art {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 10px;
     grid-column: 3 / 5;
     align-self: center;
     margin: 0 0 clamp(24px, 4vw, 48px);
-    padding: clamp(20px, 2.4vw, 28px);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-lg);
-    background: var(--panel);
   }
 }
 
-.candle-chart {
+.price-chart {
   display: block;
   width: 100%;
   height: auto;
   overflow: visible;
 }
 
-.candle-chart__grid line {
-  stroke: var(--line-strong);
-  stroke-width: 1;
-  opacity: 0.7;
-}
-
-.candle-chart__base {
-  fill: rgb(154 86 57 / 0.08);
-  stroke: var(--accent);
-  stroke-width: 1;
-  stroke-dasharray: 3 3;
-  opacity: 0.8;
-}
-
-.candle-chart__avg {
+.price-chart__line {
   fill: none;
   stroke: var(--accent);
-  stroke-width: 1.5;
-  stroke-dasharray: 5 5;
-  opacity: 0.55;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.candle line {
-  stroke-width: 1.4;
+.price-chart__level line {
+  stroke: var(--line-strong);
+  stroke-width: 1;
+  stroke-dasharray: 4 5;
 }
 
-.candle--up line {
+.price-chart__level text {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  fill: var(--muted);
+}
+
+.price-chart__level--target line {
   stroke: var(--accent);
+  opacity: 0.6;
 }
 
-.candle--up rect {
+.price-chart__level--target text {
   fill: var(--accent);
 }
 
-.candle--down line {
-  stroke: var(--muted);
-}
-
-.candle--down rect {
-  fill: var(--surface);
-  stroke: var(--muted);
-  stroke-width: 1.2;
-}
-
-.candle-chart__label {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 13px;
-  fill: var(--muted);
+.price-chart__dot {
+  fill: var(--bg);
+  stroke: var(--accent);
+  stroke-width: 2.5;
 }
 
 @media (max-width: 900px) {

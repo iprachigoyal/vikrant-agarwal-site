@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Arrow from './Arrow'
-import CandleChart from './CandleChart'
+import PriceChart from './PriceChart'
 import { site } from '../data/site'
 import { asset } from '../lib/asset'
 
@@ -212,10 +212,10 @@ export default function ScrollStory() {
             </div>
           </div>
 
-          {/* With no video behind the intro, a candlestick sketch fills the space beside it. */}
+          {/* With no video behind the intro, a price sketch fills the space beside it. */}
           {!showChart && (
             <figure className="story__art" aria-hidden="true">
-              <CandleChart />
+              <PriceChart />
               <figcaption className="micro">Illustration · not market data</figcaption>
             </figure>
           )}
