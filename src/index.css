@@ -312,9 +312,8 @@ a:hover .arrow,
   gap: 14px;
 }
 
-/* Monogram: an ink seal with a hairline inset and a terracotta full stop. */
+/* Monogram: an ink seal with a hairline inset. */
 .brand__mark {
-  position: relative;
   display: grid;
   place-items: center;
   width: 46px;
@@ -332,30 +331,15 @@ a:hover .arrow,
   font-variation-settings: 'opsz' 72, 'SOFT' 100;
   letter-spacing: -0.04em;
   line-height: 1;
-  padding-right: 3px;
   color: var(--bg);
   transition: background 0.2s ease, box-shadow 0.2s ease;
-}
-
-.brand__dot {
-  position: absolute;
-  right: 8px;
-  bottom: 11px;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #d48a63;
 }
 
 .brand:hover .brand__mark {
   --seal: var(--accent);
 }
 
-.brand:hover .brand__dot {
-  background: var(--bg);
-}
-
-.brand__name {
+.brand:hover .brand__name {
   font-family: 'Fraunces', var(--font-display);
   font-weight: 400;
   font-size: 22px;

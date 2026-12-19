@@ -30,7 +30,6 @@ export default function Header() {
         <Link to="/" className="brand" onClick={() => setOpen(false)}>
           <span className="brand__mark" aria-hidden="true">
             {site.initials}
-            <span className="brand__dot" />
           </span>
           <span className="brand__name">{site.name}</span>
         </Link>
