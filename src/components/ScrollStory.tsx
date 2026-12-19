@@ -10,13 +10,29 @@ import { asset } from '../lib/asset'
 //   1. picks which frame of the chart clip is painted on the canvas. The chart
 //      eases toward that frame, so it glides as you scroll and settles when you stop;
 //   2. picks which text panel is showing: the intro first, then one principle at a time.
-// With "reduce motion" on, nothing is pinned: the first frame is shown and all
-// the panels are laid out one after another (see "Scroll story" in index.css).
+// It is only pinned on wider screens with motion allowed. Otherwise it is a
+// plain section ("story--static" in index.css): the intro with the principles
+// listed under it, over a still frame on desktop, and with no chart on phones.
 
 const { dir, count, crop } = site.home.frames
 const [sx, sy, sw, sh] = crop
 const frameUrl = (i: number) => asset(`${dir}/f-${String(i + 1).padStart(3, '0')}.jpg`)
 const clamp = (n: number) => Math.min(1, Math.max(0, n))
+
+const PHONE = '(max-width: 760px)'
+const REDUCE = '(prefers-reduced-motion: reduce)'
+
+// Tracks a media query, updating when it changes (for example a phone rotating).
+function useMedia(query: string) {
+  const [matches, setMatches] = useState(() => window.matchMedia(query).matches)
+  useEffect(() => {
+    const mq = window.matchMedia(query)
+    const update = () => setMatches(mq.matches)
+    mq.addEventListener('change', update)
+    return () => mq.removeEventListener('change', update)
+  }, [query])
+  return matches
+}
 
 // Warms the navy-and-green footage toward the site's paper and terracotta palette.
 const GRADE = 'sepia(0.55) saturate(0.85) hue-rotate(-12deg) brightness(0.95)'
@@ -25,6 +41,10 @@ export default function ScrollStory() {
   const sectionRef = useRef<HTMLElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [active, setActive] = useState(0)
+  const phone = useMedia(PHONE)
+  const reduceMotion = useMedia(REDUCE)
+  const showChart = !phone // the chart is left out on phones for now
+  const pinned = showChart && !reduceMotion
 
   const rules = site.about.principles
   const steps = rules.length + 1
@@ -37,7 +57,6 @@ export default function ScrollStory() {
     const ctx = canvas?.getContext('2d')
     if (!section || !canvas || !ctx) return
 
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const images: (HTMLImageElement | undefined)[] = []
     let target = 0 // frame the scroll position asks for (can be fractional)
     let shown = 0 // frame currently on screen; eases toward target
@@ -51,7 +70,7 @@ export default function ScrollStory() {
     const cover = (img: HTMLImageElement) => {
       const portrait = canvas.height > canvas.width
       const scale = portrait
-        ? Math.max((canvas.width / sw) * 1.25, (canvas.height * 0.42) / sh)
+        ? (canvas.width / sw) * 1.4
         : Math.max(canvas.width / sw, canvas.height / sh)
       const w = sw * scale
       const h = sh * scale
@@ -122,7 +141,7 @@ export default function ScrollStory() {
     // First frame straight away, then the rest a few at a time.
     const loadAll = async () => {
       await load(0)
-      if (reduceMotion) return
+      if (!pinned) return
       for (let i = 1; i < count && !cancelled; i += 6) {
         await Promise.all(Array.from({ length: Math.min(6, count - i) }, (_, k) => load(i + k)))
       }
@@ -130,8 +149,11 @@ export default function ScrollStory() {
 
     resize()
     loadAll()
-    window.addEventListener('resize', resize)
-    if (!reduceMotion) {
+    // Follow the canvas's own size: it changes with the window, and (with
+    // reduce motion on) with the height of the text laid over it.
+    const sizeObserver = new ResizeObserver(resize)
+    sizeObserver.observe(canvas)
+    if (pinned) {
       onScroll()
       window.addEventListener('scroll', onScroll, { passive: true })
     }
@@ -139,32 +161,36 @@ export default function ScrollStory() {
     return () => {
       cancelled = true
       cancelAnimationFrame(raf)
-      window.removeEventListener('resize', resize)
+      sizeObserver.disconnect()
       window.removeEventListener('scroll', onScroll)
     }
-  }, [steps])
+  }, [steps, showChart, pinned])
 
   const panelClass = (i: number, extra = '') =>
-    ['story__panel', extra, i === active ? 'is-active' : '', i < active ? 'is-past' : '']
+    ['story__panel', extra, pinned && i === active ? 'is-active' : '', pinned && i < active ? 'is-past' : '']
       .filter(Boolean)
       .join(' ')
 
   return (
     <section
       ref={sectionRef}
-      className="story"
-      style={{ height: `calc(100svh + ${steps * 70}vh)` }}
+      className={pinned ? 'story' : 'story story--static'}
+      style={pinned ? { height: `calc(100svh + ${steps * 70}vh)` } : undefined}
       aria-label="Introduction"
     >
       <div className="story__stage">
-        <canvas ref={canvasRef} className="story__canvas" aria-hidden="true" />
-        <div className="story__shade" aria-hidden="true" />
+        {showChart && (
+          <>
+            <canvas ref={canvasRef} className="story__canvas" aria-hidden="true" />
+            <div className="story__shade" aria-hidden="true" />
+          </>
+        )}
 
         <div className="container story__panels">
           {/* If a link in the intro gets keyboard focus later, bring the intro back. */}
           <div
             className={panelClass(0, 'story__panel--intro')}
-            onFocus={() => sectionRef.current?.scrollIntoView()}
+            onFocus={pinned ? () => sectionRef.current?.scrollIntoView() : undefined}
           >
             <p className="eyebrow">{home.eyebrow}</p>
             <h1 className="display display--xl">
@@ -195,19 +221,27 @@ export default function ScrollStory() {
           ))}
         </div>
 
-        <ol className="story__dots" aria-hidden="true">
-          {Array.from({ length: steps }, (_, i) => (
-            <li key={i} className={i === active ? 'is-active' : undefined} />
-          ))}
-        </ol>
+        {pinned && (
+          <>
+            <ol className="story__dots" aria-hidden="true">
+              {Array.from({ length: steps }, (_, i) => (
+                <li key={i} className={i === active ? 'is-active' : undefined} />
+              ))}
+            </ol>
+            <p
+              className={active === 0 ? 'story__hint' : 'story__hint is-hidden'}
+              aria-hidden="true"
+            >
+              Scroll
+            </p>
+          </>
+        )}
 
-        <p className="story__note micro" aria-hidden="true">
-          Illustration · not market data
-        </p>
-
-        <p className={active === 0 ? 'story__hint' : 'story__hint is-hidden'} aria-hidden="true">
-          Scroll
-        </p>
+        {showChart && (
+          <p className="story__note micro" aria-hidden="true">
+            Illustration · not market data
+          </p>
+        )}
       </div>
     </section>
   )
