@@ -4,11 +4,14 @@ import HeroChart from '../components/HeroChart'
 import InsightCard from '../components/InsightCard'
 import ScrollStory from '../components/ScrollStory'
 import { site } from '../data/site'
+import { useInsights } from '../lib/insights'
+import { supabase } from '../lib/supabase'
 import { useTitle } from '../lib/useTitle'
 
 export default function Home() {
   useTitle()
   const { craft } = site.home
+  const { data: insights } = useInsights()
 
   return (
     <>
@@ -36,20 +39,24 @@ export default function Home() {
         </figure>
       </section>
 
-      <section className="container section section--rule">
-        <div className="section-head" data-reveal>
-          <h2 className="title">From the trading journal.</h2>
-          <Link to="/insights" className="text-link">
-            All insights <Arrow />
-          </Link>
-        </div>
-        <div className="cards stagger">
-          {site.insights.slice(0, 3).map((i) => (
-            <InsightCard key={i.slug} insight={i} />
-          ))}
-        </div>
-        <p className="fine-print">Illustrative editorial previews for the website concept.</p>
-      </section>
+      {insights.length > 0 && (
+        <section className="container section section--rule">
+          <div className="section-head" data-reveal>
+            <h2 className="title">From the trading journal.</h2>
+            <Link to="/insights" className="text-link">
+              All insights <Arrow />
+            </Link>
+          </div>
+          <div className="cards stagger">
+            {insights.slice(0, 3).map((i) => (
+              <InsightCard key={i.slug} insight={i} />
+            ))}
+          </div>
+          {!supabase && (
+            <p className="fine-print">Illustrative editorial previews for the website concept.</p>
+          )}
+        </section>
+      )}
 
       <section className="container section--tight">
         <div className="panel cta" data-reveal>

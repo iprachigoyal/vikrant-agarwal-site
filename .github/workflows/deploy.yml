@@ -38,6 +38,11 @@ jobs:
         run: npm run build
         env:
           VITE_BASE: ${{ steps.pages.outputs.base_path }}/
+          # Blog database (Supabase). Set both under Settings > Secrets and
+          # variables > Actions > Variables. Left empty, the site shows the
+          # sample articles and /admin explains how to connect.
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
 
       # GitHub Pages has no rewrite rules, so serve the app for unknown paths
       # (for example a refresh on /contact).

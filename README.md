@@ -15,13 +15,46 @@ npm run preview  # serve the build locally
 
 Everything lives in `src/data/site.ts`: home headline, About text and principles, articles, resources, social links, contact details and the footer disclaimer.
 
-- **Trading Insights**: add an entry to `insights`. `category` must be one of `insightCategories` (the filter pills). Put the article's paragraphs in `body`; while it is empty the article page says "coming soon". Each article gets its own page at `/insights/<slug>`.
+- **Trading Insights**: written and managed at `/admin` once Supabase is connected (see "Blog admin" below). Until then, the sample articles in `insights` are shown. Each article has its own page at `/insights/<slug>`.
 - **Other Resources**: add an entry to `resources` with `kind` of Books, Traders or Websites. Cards with a `url` link out; books without one show "Reading suggestion".
 - **Theme**: colours and fonts are the variables at the top of `src/index.css`. Fonts are Libre Caslon Text (headings), IBM Plex Sans (body) and IBM Plex Mono (small labels), loaded in `index.html`.
 
 ## Motion
 
 Scrolling is smoothed with [Lenis](https://lenis.darkroom.engineering/) (set up in `src/App.tsx`). The top of Home is scroll-driven: `ScrollStory` pins a chart clip (an image sequence in `public/media/chart-frames/`, set under `home.frames` in `site.ts`) and plays it as you scroll, while the headline and the four principles take turns over it. The footage is colour-graded warm in code (`GRADE` in `ScrollStory.tsx`), and `crop` hides the generator's watermark. The rest is CSS, in the "Motion" block at the end of `src/index.css`: page entrance, the trend sketch under the chart drawing itself, and cards rising in on scroll (`data-reveal`). Everything is switched off for visitors who have "reduce motion" turned on.
+
+## Blog admin (Supabase)
+
+Articles live in a free [Supabase](https://supabase.com) database. Vikrant signs in at `/admin` to write, edit, publish, unpublish and delete them. Changes show on the site straight away, with no rebuild.
+
+### One-time setup
+
+1. **Create a project** at supabase.com (free plan). Pick a region close to India, such as Mumbai.
+2. **Create the tables:** in the dashboard open *SQL Editor*, paste all of `supabase/schema.sql`, and run it. This creates the `insights` and `admins` tables, the access rules, and the six sample articles.
+3. **Turn off public sign-ups:** *Authentication > Sign In / Providers*, switch off "Allow new users to sign up". Only people you add can log in.
+4. **Create Vikrant's login:** *Authentication > Users > Add user > Create new user*. Enter his email and a strong password, and tick "Auto Confirm User".
+5. **Make someone an admin:** in *SQL Editor*, run (with his email):
+   ```sql
+   insert into public.admins (user_id)
+   select id from auth.users where email = 'vikrant@example.com';
+   ```
+   A signed-in account that is not on this list can see the admin page but cannot change anything; the database refuses it.
+6. **Password reset links:** *Authentication > URL Configuration*. Set *Site URL* to the live site address, and add `<site address>/admin` under *Redirect URLs*.
+7. **Connect the site:** *Project Settings > API*, copy the **Project URL** and the **anon / publishable key**. In GitHub open *Settings > Secrets and variables > Actions > Variables* and add:
+   - `VITE_SUPABASE_URL` = the Project URL
+   - `VITE_SUPABASE_ANON_KEY` = the anon / publishable key
+
+   Then re-run the "Deploy to GitHub Pages" workflow (or push to `main`). For local work, put the same two lines in `.env.local` (see `.env.example`).
+
+The anon key is meant to be public: it is built into the site, and the rules in `schema.sql` decide what it can do (read published articles only). Never put the `service_role` / secret key in the site or in GitHub variables.
+
+### Writing
+
+Articles are written in Markdown: `## Heading`, `**bold**`, `*italic*`, `- list`, `> quote`, `[link](https://...)`. The editor has a Preview tab. HTML pasted into an article is cleaned, so scripts never run.
+
+### Free plan limits
+
+The free plan is far more than a blog needs (500 MB database, 50,000 monthly active users). Supabase pauses free projects after a week with no activity; visits to the site count as activity, and a paused project is restored with one click in the dashboard.
 
 ## Contact form
 
@@ -41,8 +74,10 @@ The form then POSTs `{ name, email, topic, message }` as JSON.
 src/
   data/site.ts          all content
   components/           Header, Footer, ScrollStory, HeroChart, PageHead, Filters, cards
-  lib/                  useTitle, useFilter, asset
-  pages/                Home, About, Insights, Article, Resources, Contact
+  lib/                  supabase, insights (data + admin actions), auth, useTitle, useFilter, asset
+  pages/                Home, About, Insights, Article, Resources, Disclaimer, Contact
+  pages/admin/          sign-in, article list, editor (loaded only on /admin)
+supabase/schema.sql     database tables and access rules
   index.css             theme and styles
 ```
 

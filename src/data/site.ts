@@ -13,8 +13,10 @@ export type Insight = {
   category: InsightCategory
   title: string
   summary: string
-  /** Paragraphs of the full article. Leave empty to show "Full article coming soon". */
-  body: string[]
+  /** Full article in Markdown. Empty shows "The full article is coming soon". */
+  body: string
+  /** ISO date the article went live. */
+  publishedAt?: string | null
 }
 
 export type Resource = {
@@ -113,7 +115,8 @@ export const site = {
     ],
   },
 
-  // Sample articles for the layout. Final articles to be supplied or approved by Vikrant.
+  // Sample articles, used only until Supabase is connected (see README).
+  // Once it is, articles come from the database and are edited at /admin.
   insights: [
     {
       slug: 'the-cost-of-needing-to-be-right',
@@ -121,42 +124,42 @@ export const site = {
       title: 'The cost of needing to be right',
       summary:
         'A reflection on separating personal conviction from the evidence presented by the market.',
-      body: [],
+      body: '',
     },
     {
       slug: 'a-watchlist-is-not-a-trading-position',
       category: 'Trading process',
       title: 'A watchlist is not a trading position',
       summary: 'Identifying an opportunity and executing a plan are two different skills.',
-      body: [],
+      body: '',
     },
     {
       slug: 'know-your-downside-first',
       category: 'Risk management',
       title: 'Know your downside first',
       summary: 'Why the risk of a decision matters as much as the potential reward.',
-      body: [],
+      body: '',
     },
     {
       slug: 'lessons-from-nicolas-darvas',
       category: 'Book lessons',
       title: 'Lessons from Nicolas Darvas',
       summary: 'Studying the mistakes and discipline of a legendary trader.',
-      body: [],
+      body: '',
     },
     {
       slug: 'the-value-of-market-structure',
       category: 'Trading methodology',
       title: 'The value of market structure',
       summary: 'Observing price behaviour instead of trying to predict every move.',
-      body: [],
+      body: '',
     },
     {
       slug: 'when-doing-nothing-is-the-decision',
       category: 'Mistakes & lessons',
       title: 'When doing nothing is the decision',
       summary: 'Distinguishing patience from hesitation.',
-      body: [],
+      body: '',
     },
   ] satisfies Insight[],
 
