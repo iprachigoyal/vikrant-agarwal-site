@@ -29,12 +29,9 @@ export default function Header() {
       <div className="container site-header__inner">
         <Link to="/" className="brand" onClick={() => setOpen(false)}>
           <span className="brand__mark" aria-hidden="true">
-            {site.initials}.
+            {site.initials}
           </span>
-          <span className="brand__text">
-            <span className="brand__name">{site.name}</span>
-            <span className="brand__role">{site.role}</span>
-          </span>
+          <span className="brand__name">{site.name}</span>
         </Link>
         <button
           type="button"

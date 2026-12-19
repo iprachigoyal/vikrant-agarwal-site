@@ -53,6 +53,9 @@ export const site = {
     // video clip. `crop` is the part of each 1280x720 frame that is shown
     // (it leaves out the generator's watermark in the bottom-right corner).
     frames: { dir: '/media/chart-frames', count: 96, crop: [0, 20, 1080, 580] },
+    // The scroll-driven chart video at the top of Home. Off for now; set to
+    // true to bring it back on wider screens (phones never get it).
+    scrollVideo: false,
     principlesLabel: 'What I value',
     // The section under the scroll chart, beside the drawn trend sketch.
     // Draft copy built from the About text. Vikrant should confirm or edit it.
