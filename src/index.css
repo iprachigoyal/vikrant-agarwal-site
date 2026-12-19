@@ -339,7 +339,7 @@ a:hover .arrow,
   --seal: var(--accent);
 }
 
-.brand:hover .brand__name {
+.brand__name {
   font-family: 'Fraunces', var(--font-display);
   font-weight: 400;
   font-size: 22px;

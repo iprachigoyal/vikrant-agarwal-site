@@ -10,9 +10,10 @@ import { asset } from '../lib/asset'
 //   1. picks which frame of the chart clip is painted on the canvas. The chart
 //      eases toward that frame, so it glides as you scroll and settles when you stop;
 //   2. picks which text panel is showing: the intro first, then one principle at a time.
-// It is only pinned on wider screens with motion allowed. Otherwise it is a
-// plain section ("story--static" in index.css): the intro with the principles
-// listed under it, over a still frame on desktop, and with no chart on phones.
+// It is only pinned when the video is on (site.home.scrollVideo), on wider
+// screens with motion allowed. Otherwise it is a plain section ("story--static"
+// in index.css): the intro with the principles listed under it, over a still
+// frame when the video is on, and with no chart when it is off or on phones.
 
 const { dir, count, crop } = site.home.frames
 const [sx, sy, sw, sh] = crop
@@ -43,7 +44,8 @@ export default function ScrollStory() {
   const [active, setActive] = useState(0)
   const phone = useMedia(PHONE)
   const reduceMotion = useMedia(REDUCE)
-  const showChart = !phone // the chart is left out on phones for now
+  // The video is switched off in site.home.scrollVideo, and always left out on phones.
+  const showChart = site.home.scrollVideo && !phone
   const pinned = showChart && !reduceMotion
 
   const rules = site.about.principles
