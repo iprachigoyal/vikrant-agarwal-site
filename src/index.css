@@ -1873,6 +1873,56 @@ code {
   display: none;
 }
 
+/* With no chart behind it (the video is off, or on phones), the opening
+   sits on the paper background like the rest of the site. */
+.story--light {
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.story--light .story__stage {
+  color: var(--ink);
+}
+
+.story--light .display {
+  color: var(--ink);
+}
+
+.story--light .display .accent {
+  color: var(--accent);
+}
+
+.story--light .lead {
+  color: var(--muted);
+}
+
+.story--light .eyebrow,
+.story--light .story__count {
+  color: var(--accent);
+}
+
+.story--light .btn--primary {
+  background: var(--accent);
+}
+
+.story--light .btn--primary:hover {
+  background: var(--accent-ink);
+}
+
+.story--light .btn--ghost {
+  border-color: var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.story--light .btn--ghost:hover {
+  border-color: var(--ink);
+}
+
+.story--light .story__panel {
+  border-top-color: var(--line-strong);
+}
+
 @media (max-width: 900px) {
   .story--static .story__panels {
     grid-template-columns: repeat(2, minmax(0, 1fr));
