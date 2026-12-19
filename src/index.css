@@ -312,13 +312,13 @@ a:hover .arrow,
   gap: 14px;
 }
 
-/* Monogram: an ink seal with a hairline inset. */
+/* Monogram: a brown seal with a hairline inset. */
 .brand__mark {
   display: grid;
   place-items: center;
   width: 46px;
   height: 46px;
-  --seal: var(--ink);
+  --seal: var(--accent);
   border-radius: 12px;
   background: var(--seal);
   box-shadow:
@@ -336,7 +336,7 @@ a:hover .arrow,
 }
 
 .brand:hover .brand__mark {
-  --seal: var(--accent);
+  --seal: var(--accent-ink);
 }
 
 .brand__name {
