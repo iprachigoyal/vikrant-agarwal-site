@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 264 264" role="img" aria-labelledby="logo-title">
+  <title id="logo-title">Vikrant Agarwal — VA monogram</title>
+  <rect width="264" height="264" rx="63" fill="#945033"/>
+  <rect x="16.5" y="16.5" width="231" height="231" rx="49" fill="none" stroke="#F7F0E4" stroke-width="3.8"/>
+  <g fill="#F7F0E4">
+    <!-- Sculpted serif V, with an extended rising stroke -->
+    <path d="M60 77 H103 V80
+      C94 80 92 84 92 94
+      L91 155 L153 92
+      C160 85 157 80 146 80
+      V77 H177 V80
+      C169 82 165 86 158 93
+      L76 188 H73 L74 94
+      C74 84 70 81 60 80 Z"/>
+    <!-- Custom A with the diagonal echoing the V and a carved counter -->
+    <path fill-rule="evenodd" d="M91 188 V185
+      C101 182 107 176 116 164
+      L191 77 H193
+      L192 169
+      C192 180 195 184 206 185
+      V188 H165 V185
+      C176 184 179 180 179 170
+      L179 149 H139
+      L122 169
+      C112 181 116 184 135 185
+      V188 Z
+      M144 144 H179 L180 103 Z"/>
+  </g>
+</svg>

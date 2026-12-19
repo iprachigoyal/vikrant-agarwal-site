@@ -44,7 +44,6 @@ export type ResourceKind = (typeof resourceKinds)[number]
 
 export const site = {
   name: 'Vikrant Agarwal',
-  initials: 'VA',
   role: 'Swing trader',
   motto: 'Process over predictions.',
 

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
+import logo from '../assets/va-logo.svg'
 import { site } from '../data/site'
 
 const links = [
@@ -28,9 +29,7 @@ export default function Header() {
     <header ref={ref} className="site-header">
       <div className="container site-header__inner">
         <Link to="/" className="brand" onClick={() => setOpen(false)}>
-          <span className="brand__mark" aria-hidden="true">
-            {site.initials}
-          </span>
+          <img className="brand__mark" src={logo} alt="" width="46" height="46" />
           <span className="brand__name">{site.name}</span>
         </Link>
         <button
