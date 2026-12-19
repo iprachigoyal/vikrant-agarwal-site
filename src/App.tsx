@@ -1,6 +1,6 @@
 import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
-import { useEffect, useRef } from 'react'
+import { lazy, Suspense, useEffect, useRef } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import Header from './components/Header'
 import Footer from './components/Footer'
@@ -74,6 +74,11 @@ function useReveal(pathname: string) {
   }, [pathname])
 }
 
+// The admin pages load only when someone opens /admin.
+const AdminLayout = lazy(() => import('./pages/admin/AdminLayout'))
+const AdminList = lazy(() => import('./pages/admin/AdminList'))
+const AdminEditor = lazy(() => import('./pages/admin/AdminEditor'))
+
 export default function App() {
   const { pathname } = useLocation()
   useSmoothScroll(pathname)
@@ -87,16 +92,23 @@ export default function App() {
       <Header />
       {/* The key restarts the page-in animation on every route change. */}
       <main id="main" key={pathname} className="page">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/insights" element={<Insights />} />
-          <Route path="/insights/:slug" element={<Article />} />
-          <Route path="/resources" element={<Resources />} />
-          <Route path="/disclaimer" element={<Disclaimer />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
+        <Suspense fallback={null}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/insights" element={<Insights />} />
+            <Route path="/insights/:slug" element={<Article />} />
+            <Route path="/resources" element={<Resources />} />
+            <Route path="/admin" element={<AdminLayout />}>
+              <Route index element={<AdminList />} />
+              <Route path="new" element={<AdminEditor />} />
+              <Route path="edit/:id" element={<AdminEditor />} />
+            </Route>
+            <Route path="/disclaimer" element={<Disclaimer />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </Suspense>
       </main>
       <Footer />
     </>

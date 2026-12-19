@@ -1,14 +1,17 @@
 import Filters from '../components/Filters'
 import InsightCard from '../components/InsightCard'
 import PageHead from '../components/PageHead'
-import { insightCategories, site } from '../data/site'
+import { insightCategories } from '../data/site'
+import { useInsights } from '../lib/insights'
+import { supabase } from '../lib/supabase'
 import { useFilter } from '../lib/useFilter'
 import { useTitle } from '../lib/useTitle'
 
 export default function Insights() {
   useTitle('Trading Insights')
   const [active, setActive] = useFilter(insightCategories)
-  const shown = active ? site.insights.filter((i) => i.category === active) : site.insights
+  const { data: insights, loading, error } = useInsights()
+  const shown = active ? insights.filter((i) => i.category === active) : insights
 
   return (
     <>
@@ -19,18 +22,25 @@ export default function Insights() {
       />
       <section className="container section--list">
         <Filters label="Filter by topic" options={insightCategories} active={active} onChange={setActive} />
-        {shown.length ? (
+        {loading ? (
+          <p className="empty">Loading articles…</p>
+        ) : error ? (
+          <p className="empty">{error}</p>
+        ) : shown.length ? (
           <div className="cards" key={active ?? 'all'}>
             {shown.map((i) => (
               <InsightCard key={i.slug} insight={i} />
             ))}
           </div>
         ) : (
-          <p className="empty">Nothing in this topic yet.</p>
+          <p className="empty">{active ? 'Nothing in this topic yet.' : 'No articles yet.'}</p>
         )}
-        <p className="fine-print">
-          Sample articles for layout demonstration. Final articles to be supplied or approved by Vikrant.
-        </p>
+        {!supabase && (
+          <p className="fine-print">
+            Sample articles for layout demonstration. Final articles to be supplied or approved by
+            Vikrant.
+          </p>
+        )}
       </section>
     </>
   )
