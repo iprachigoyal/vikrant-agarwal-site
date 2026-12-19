@@ -21,7 +21,7 @@ Everything lives in `src/data/site.ts`: home headline, About text and principles
 
 ## Motion
 
-Scrolling is smoothed with [Lenis](https://lenis.darkroom.engineering/) (set up in `src/App.tsx`). The top of Home is scroll-driven: `ScrollStory` pins a chart clip (an image sequence in `public/media/chart-frames/`, set under `home.frames` in `site.ts`) and plays it as you scroll, while the headline and the four principles take turns over it. The footage is colour-graded warm in code (`GRADE` in `ScrollStory.tsx`), and `crop` hides the generator's watermark. The rest is CSS, in the "Motion" block at the end of `src/index.css`: page entrance, the trend sketch under the chart drawing itself, and cards rising in on scroll (`data-reveal`). Everything is switched off for visitors who have "reduce motion" turned on.
+Scrolling is smoothed with [Lenis](https://lenis.darkroom.engineering/) (set up in `src/App.tsx`). The top of Home is scroll-driven: `ScrollStory` pins a chart clip (an image sequence in `public/media/chart-frames/`, set under `home.frames` in `site.ts`) and plays it as you scroll, while the headline and the four principles take turns over it. The footage is colour-graded warm in code (`GRADE` in `ScrollStory.tsx`), and `crop` hides the generator's watermark. On phones (760px wide or less) the chart is left out and not downloaded: the opening is the intro with the principles listed under it. To bring it back on phones, set `showChart` to `true` in `ScrollStory.tsx`. The rest is CSS, in the "Motion" block at the end of `src/index.css`: page entrance, the trend sketch under the chart drawing itself, and cards rising in on scroll (`data-reveal`). Everything is switched off for visitors who have "reduce motion" turned on.
 
 ## Blog admin (Supabase)
 
