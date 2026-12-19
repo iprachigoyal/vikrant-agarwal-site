@@ -47,6 +47,11 @@ export const site = {
   motto: 'Process over predictions.',
 
   home: {
+    // The scroll-driven chart at the top of Home: an image sequence cut from a
+    // video clip. `crop` is the part of each 1280x720 frame that is shown
+    // (it leaves out the generator's watermark in the bottom-right corner).
+    frames: { dir: '/media/chart-frames', count: 96, crop: [0, 20, 1080, 580] },
+    principlesLabel: 'What I value',
     eyebrow: 'Notes from the markets',
     headline: ['Trade the trend.', 'Respect the risk.'],
     intro:

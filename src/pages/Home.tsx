@@ -1,45 +1,18 @@
 import { Link } from 'react-router-dom'
 import Arrow from '../components/Arrow'
-import HeroChart from '../components/HeroChart'
 import InsightCard from '../components/InsightCard'
+import ScrollStory from '../components/ScrollStory'
 import { site } from '../data/site'
 import { useTitle } from '../lib/useTitle'
 
 export default function Home() {
   useTitle()
-  const [line1, line2] = site.home.headline
 
   return (
     <>
-      <section className="container hero">
-        <div className="hero__copy">
-          <p className="eyebrow">{site.home.eyebrow}</p>
-          <h1 className="display display--xl">
-            {line1}
-            <br />
-            <em className="accent">{line2}</em>
-          </h1>
-          <p className="lead">{site.home.intro}</p>
-          <div className="btn-row">
-            <Link to="/insights" className="btn btn--primary">
-              Explore trading insights <Arrow />
-            </Link>
-            <Link to="/about" className="btn btn--ghost">
-              About me
-            </Link>
-          </div>
-        </div>
-        <figure className="panel hero__art">
-          <p className="eyebrow">The craft of trading</p>
-          <HeroChart />
-          <figcaption>
-            <span className="micro">Illustration · not market data</span>
-            <span className="hero__motto">{site.motto}</span>
-          </figcaption>
-        </figure>
-      </section>
+      <ScrollStory />
 
-      <section className="container section section--rule">
+      <section className="container section">
         <div className="section-head" data-reveal>
           <h2 className="title">From the trading journal.</h2>
           <Link to="/insights" className="text-link">

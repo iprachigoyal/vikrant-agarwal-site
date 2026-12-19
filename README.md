@@ -21,7 +21,7 @@ Everything lives in `src/data/site.ts`: home headline, About text and principles
 
 ## Motion
 
-Scrolling is smoothed with [Lenis](https://lenis.darkroom.engineering/) (set up in `src/App.tsx`). The rest is CSS, in the "Motion" block at the end of `src/index.css`: page entrance, the hero trend line drawing itself, and cards rising in on scroll (`data-reveal`). Everything is switched off for visitors who have "reduce motion" turned on.
+Scrolling is smoothed with [Lenis](https://lenis.darkroom.engineering/) (set up in `src/App.tsx`). The top of Home is scroll-driven: `ScrollStory` pins a chart clip (an image sequence in `public/media/chart-frames/`, set under `home.frames` in `site.ts`) and plays it as you scroll, while the headline and the four principles take turns over it. The footage is colour-graded warm in code (`GRADE` in `ScrollStory.tsx`), and `crop` hides the generator's watermark. The rest is CSS, in the "Motion" block at the end of `src/index.css`: page entrance and cards rising in on scroll (`data-reveal`). Everything is switched off for visitors who have "reduce motion" turned on.
 
 ## Contact form
 
@@ -40,8 +40,8 @@ The form then POSTs `{ name, email, topic, message }` as JSON.
 ```
 src/
   data/site.ts          all content
-  components/           Header, Footer, PageHead, Filters, cards, HeroChart
-  lib/                  useTitle, useFilter
+  components/           Header, Footer, ScrollStory, PageHead, Filters, cards
+  lib/                  useTitle, useFilter, asset
   pages/                Home, About, Insights, Article, Resources, Contact
   index.css             theme and styles
 ```
@@ -54,6 +54,6 @@ src/
 
 ## Compliance notes
 
-- The home page chart is an illustration and shows no real prices. Avoid adding live prices, tickers or performance numbers.
+- The home page chart footage is generated and shows no real prices. Avoid adding live prices, tickers or performance numbers.
 - Do not add return claims or testimonials that cannot be backed up.
 - Fill in the SEBI registration line in the footer (`legal.sebi`), or state that he is not SEBI registered.
