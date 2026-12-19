@@ -44,12 +44,20 @@ export default function ScrollStory() {
     let raf = 0
     let cancelled = false
 
-    // Draw the cropped part of a frame so it covers the canvas.
+    // Draw the cropped part of a frame. On a wide screen it covers the canvas.
+    // On a tall (phone) screen, covering would blow the chart up several times,
+    // so it keeps its widescreen shape across the full width, anchored to the
+    // bottom, and the text sits in the dark space above it.
     const cover = (img: HTMLImageElement) => {
-      const scale = Math.max(canvas.width / sw, canvas.height / sh)
+      const portrait = canvas.height > canvas.width
+      const scale = portrait
+        ? Math.max((canvas.width / sw) * 1.25, (canvas.height * 0.42) / sh)
+        : Math.max(canvas.width / sw, canvas.height / sh)
       const w = sw * scale
       const h = sh * scale
-      ctx.drawImage(img, sx, sy, sw, sh, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h)
+      const x = (canvas.width - w) / 2
+      const y = portrait ? canvas.height - h : (canvas.height - h) / 2
+      ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h)
     }
 
     // Paint position `shown`. Between two frames, the next one is blended over
@@ -60,6 +68,7 @@ export default function ScrollStory() {
       while (base > 0 && !images[base]) base--
       const img = images[base]
       if (!img) return
+      ctx.clearRect(0, 0, canvas.width, canvas.height)
       ctx.filter = GRADE
       ctx.globalAlpha = 1
       cover(img)
