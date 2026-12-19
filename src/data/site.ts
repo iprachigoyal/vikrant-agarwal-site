@@ -1,5 +1,5 @@
-// All of Vikrant's details live here. Replace every [BRACKETED] value with
-// the real one. Nothing else in the codebase needs to change for content edits.
+// All of Vikrant's content lives here. Pages read from this file, so content
+// edits never need to touch the components. Replace any [BRACKETED] value.
 
 export type Social = {
   name: string
@@ -8,96 +8,259 @@ export type Social = {
   url: string
 }
 
+export type Insight = {
+  slug: string
+  category: InsightCategory
+  title: string
+  summary: string
+  /** Paragraphs of the full article. Leave empty to show "Full article coming soon". */
+  body: string[]
+}
+
+export type Resource = {
+  kind: ResourceKind
+  /** Shown after the kind, e.g. the author or "Indian trader". */
+  meta: string
+  title: string
+  summary: string
+  /** External link. Leave empty for books, or until the link is confirmed. */
+  url: string
+}
+
+export const insightCategories = [
+  'Trading psychology',
+  'Trading process',
+  'Risk management',
+  'Book lessons',
+  'Trading methodology',
+  'Mistakes & lessons',
+] as const
+export type InsightCategory = (typeof insightCategories)[number]
+
+export const resourceKinds = ['Books', 'Traders', 'Websites'] as const
+export type ResourceKind = (typeof resourceKinds)[number]
+
 export const site = {
   name: 'Vikrant Agarwal',
   initials: 'VA',
-  role: '[ROLE: e.g. Equity trader and market educator]',
-  // The middle part is shown in the accent colour.
-  headline: ['Reading the market with ', 'process', ', not prediction.'],
-  intro:
-    'Clear, no-noise breakdowns of stocks, trends and risk for people who want to understand the market before they put money in it.',
+  role: 'Swing trader',
+  motto: 'Process over predictions.',
 
-  // The scroll-driven opening of the About page. `frames` is an image sequence
-  // cut from a video clip (see FLOW_PROMPTS.md for how to make a new one).
-  story: {
-    frames: { dir: '/media/chart-frames', count: 96 },
-    rulesLabel: 'Rules I don\'t break',
+  home: {
+    eyebrow: 'Notes from the markets',
+    headline: ['Trade the trend.', 'Respect the risk.'],
+    intro:
+      "I'm Vikrant Agarwal, a swing trader focused on momentum, price action and market structure. This is my space to share thoughts, experiences and lessons from the markets.",
   },
-
-  // Optional video clips (see FLOW_PROMPTS.md). Put the files in /public/media
-  // and set the paths here. An empty string keeps that spot as it is.
-  media: {
-    aboutVideo: '', // '/media/journal.mp4' appears under the About heading
-    ctaVideo: '', // '/media/city.mp4' plays behind the dark call-to-action
-  },
-
-  // Only real, verifiable numbers. Remove an item if there is nothing to show.
-  stats: [
-    { value: '[X] yrs', label: 'in the markets' },
-    { value: '[X]k+', label: 'community across platforms' },
-    { value: '[X]', label: 'sessions and workshops delivered' },
-  ],
 
   about: {
-    paragraphs: [
-      "I'm Vikrant Agarwal. [2 TO 3 LINES: how you started in the markets, what you trade or invest in, and who you help.]",
-      '[BACKGROUND: qualifications, firms you have worked with, certifications such as NISM, and SEBI registration if any.]',
+    tagline: 'Swing trader. A lifelong student of the markets.',
+    intro:
+      "I'm Vikrant Agarwal, a swing trader and a lifelong student of the markets. I am drawn to the challenge of making decisions in an environment where certainty is impossible and where discipline matters as much as knowledge.",
+    sections: [
+      {
+        title: 'My approach to trading',
+        paragraphs: [
+          'My focus is swing trading, with a particular interest in momentum, price action and market structure. I study how stocks behave across different market environments, how trends develop, and how price and volume help put opportunities into context.',
+          'I believe that identifying a promising setup is only one part of trading. Position sizing, risk management, patience and disciplined execution are equally important.',
+        ],
+      },
+      {
+        title: 'My background',
+        paragraphs: [
+          'I am also a law graduate. My academic background has encouraged me to examine evidence, question assumptions and consider the consequences of decisions. I bring that mindset to the markets, where being willing to change your view matters more than defending an opinion.',
+        ],
+      },
+      {
+        title: 'Why this website exists',
+        paragraphs: [
+          'This website is my personal space to document trading observations, share lessons from my experiences and organize resources that have shaped my understanding of the markets.',
+          'My intention is to encourage independent thinking rather than offer trading calls or ready-made answers. I see trading as a continuous process of learning, reflection and refinement. This website is a record of that journey.',
+        ],
+      },
     ],
-    facts: [
-      { label: 'Based in', value: '[CITY]' },
-      { label: 'Focus', value: '[EQUITIES / F&O / SWING / LONG TERM]' },
-      { label: 'In the markets since', value: '[YEAR]' },
+    philosophyIntro: 'My approach revolves around four fundamental principles:',
+    principles: [
+      { title: 'Capital preservation', body: 'Risk before reward.' },
+      { title: 'Evidence over opinion', body: 'Let market behaviour challenge assumptions.' },
+      { title: 'Disciplined execution', body: 'Follow a process, not an impulse.' },
+      { title: 'Continuous learning', body: 'Review mistakes and refine the craft.' },
     ],
   },
 
-  // Draft copy written for him. He should confirm or replace these.
-  principles: [
+  // Sample articles for the layout. Final articles to be supplied or approved by Vikrant.
+  insights: [
     {
-      title: 'Risk first',
-      body: 'Every position starts with the exit. Capital that survives gets to compound.',
+      slug: 'the-cost-of-needing-to-be-right',
+      category: 'Trading psychology',
+      title: 'The cost of needing to be right',
+      summary:
+        'A reflection on separating personal conviction from the evidence presented by the market.',
+      body: [],
     },
     {
-      title: 'Process over prediction',
-      body: "Nobody knows tomorrow's close. A repeatable process matters more than one good call.",
+      slug: 'a-watchlist-is-not-a-trading-position',
+      category: 'Trading process',
+      title: 'A watchlist is not a trading position',
+      summary: 'Identifying an opportunity and executing a plan are two different skills.',
+      body: [],
     },
     {
-      title: 'Size with intent',
-      body: 'How much you put in decides the outcome more often than which stock you pick.',
+      slug: 'know-your-downside-first',
+      category: 'Risk management',
+      title: 'Know your downside first',
+      summary: 'Why the risk of a decision matters as much as the potential reward.',
+      body: [],
     },
     {
-      title: 'Review everything',
-      body: 'A trade journal turns wins and losses into lessons instead of stories.',
+      slug: 'lessons-from-nicolas-darvas',
+      category: 'Book lessons',
+      title: 'Lessons from Nicolas Darvas',
+      summary: 'Studying the mistakes and discipline of a legendary trader.',
+      body: [],
     },
-  ],
+    {
+      slug: 'the-value-of-market-structure',
+      category: 'Trading methodology',
+      title: 'The value of market structure',
+      summary: 'Observing price behaviour instead of trying to predict every move.',
+      body: [],
+    },
+    {
+      slug: 'when-doing-nothing-is-the-decision',
+      category: 'Mistakes & lessons',
+      title: 'When doing nothing is the decision',
+      summary: 'Distinguishing patience from hesitation.',
+      body: [],
+    },
+  ] satisfies Insight[],
+
+  // Suggested resources, subject to Vikrant's approval.
+  resources: [
+    {
+      kind: 'Books',
+      meta: 'Jack D. Schwager',
+      title: 'Market Wizards',
+      summary: 'Interviews exploring the diversity of trading approaches and the role of discipline.',
+      url: '',
+    },
+    {
+      kind: 'Books',
+      meta: 'Nicolas Darvas',
+      title: 'How I Made $2,000,000 in the Stock Market',
+      summary: 'A personal account of speculation, mistakes and the development of a method.',
+      url: '',
+    },
+    {
+      kind: 'Books',
+      meta: 'Mark Minervini',
+      title: 'Trade Like a Stock Market Wizard',
+      summary: 'A study of momentum investing and disciplined stock selection.',
+      url: '',
+    },
+    {
+      kind: 'Traders',
+      meta: 'International trader',
+      title: 'Mark Minervini',
+      summary: 'Explore his approach to trading and stock selection.',
+      url: 'https://www.minervini.com/',
+    },
+    {
+      kind: 'Traders',
+      meta: 'International trader',
+      title: 'Qullamaggie',
+      summary: 'Free trading knowledge and personal market experience.',
+      url: 'https://qullamaggie.com/',
+    },
+    {
+      kind: 'Traders',
+      meta: 'Indian trader',
+      title: 'Manas Arora',
+      summary: 'Explore his trading framework and market tools.',
+      url: '', // [LINK: confirm his official website]
+    },
+    {
+      kind: 'Websites',
+      meta: 'Market information',
+      title: 'NSE India',
+      summary: 'Official exchange information, announcements and market resources.',
+      url: 'https://www.nseindia.com/',
+    },
+    {
+      kind: 'Websites',
+      meta: 'Charting platform',
+      title: 'TradingView',
+      summary: 'A platform for studying historical price behaviour and charts.',
+      url: 'https://www.tradingview.com/',
+    },
+  ] satisfies Resource[],
 
   socials: [
     { name: 'Instagram', handle: '[@HANDLE]', url: '' },
     { name: 'YouTube', handle: '[@CHANNEL]', url: '' },
     { name: 'X (Twitter)', handle: '[@HANDLE]', url: '' },
     { name: 'LinkedIn', handle: '[PROFILE URL]', url: '' },
-    { name: 'Telegram', handle: '[CHANNEL LINK]', url: '' },
-    { name: 'WhatsApp Channel', handle: '[CHANNEL LINK]', url: '' },
   ] satisfies Social[],
 
   contact: {
     email: '', // e.g. 'hello@vikrantagarwal.com'
-    phone: '[NUMBER, if he wants it public]',
     city: '[CITY], India',
     replyTime: '[e.g. Within 2 working days]',
     // Optional form backend (Formspree, Getform, your own API). When empty,
     // the form opens the visitor's mail app addressed to `email` instead.
     formEndpoint: import.meta.env.VITE_FORM_ENDPOINT ?? '',
-    topics: [
-      'General question',
-      'Workshop or mentoring',
-      'Speaking request',
-      'Collaboration',
-    ],
+    topics: ['General question', 'Feedback on an article', 'Resource suggestion', 'Other'],
   },
 
   legal: {
-    sebi: '[REG. NAME AND NUMBER, or "Not SEBI registered"]',
-    disclaimer:
-      'Content on this website and linked social channels is for educational and informational purposes only. It is not investment advice or a recommendation to buy or sell any security. Investments in the securities market are subject to market risks. Read all related documents carefully before investing. Past performance is not indicative of future results. Please consult a SEBI registered adviser before making investment decisions.',
+    // [CONFIRM] Keep this line only if Vikrant is not SEBI registered. If he is,
+    // replace it with his registration type and number.
+    sebiStatus:
+      'I am not registered with SEBI as an Investment Adviser or a Research Analyst.',
+    // Short version, shown at the bottom of every page.
+    summary: [
+      'All content on this website is for educational and informational purposes only.',
+      'Nothing here is investment advice or a recommendation to buy, sell or hold any security.',
+      'Investments in the securities market are subject to market risks. Read all related documents carefully before investing.',
+    ],
+    // Full version, on the Disclaimer page.
+    sections: [
+      {
+        title: 'Educational purpose only',
+        body: 'Everything on this website, including articles, charts, examples, resources and links, is shared for educational and informational purposes only. It reflects my personal views and experiences as a trader and is meant to encourage independent thinking.',
+      },
+      {
+        title: 'Not investment advice',
+        body: 'Nothing on this website is investment, financial, tax or legal advice, and nothing here is a recommendation or solicitation to buy, sell or hold any security or derivative. Any stock, index or chart mentioned is used only as an example to explain a concept.',
+      },
+      {
+        title: 'Registration',
+        body: '{sebi} I do not provide trading tips, calls, portfolio management or any paid advisory service.',
+      },
+      {
+        title: 'Market risk',
+        body: 'Trading and investing in the securities market involve substantial risk, including the loss of your entire capital. Trading in derivatives (futures and options) carries a higher level of risk. Past performance is not indicative of future results, and no method or strategy guarantees profits.',
+      },
+      {
+        title: 'Do your own research',
+        body: 'You are solely responsible for your own investment and trading decisions. Please do your own research and consult a SEBI registered Investment Adviser before acting on anything you read here.',
+      },
+      {
+        title: 'No liability',
+        body: 'While I try to keep the information accurate and up to date, I make no guarantees about its completeness or accuracy. I am not liable for any loss or damage arising directly or indirectly from the use of this website or its content.',
+      },
+      {
+        title: 'Personal positions',
+        body: 'I may or may not hold positions in securities discussed on this website, at the time of writing or later. Mentions are not an indication of my current holdings.',
+      },
+      {
+        title: 'External links',
+        body: 'This website links to books, traders and websites run by others. I have no control over their content and do not endorse any product or service they offer.',
+      },
+      {
+        title: 'Beware of impersonation',
+        body: 'I never ask for money, deposits, login details or OTPs, and I do not run paid tip groups. Anyone doing so in my name is not me. Please report such accounts.',
+      },
+    ],
   },
 }

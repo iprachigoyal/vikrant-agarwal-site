@@ -5,7 +5,12 @@ import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import About from './pages/About'
+import Article from './pages/Article'
 import Contact from './pages/Contact'
+import Disclaimer from './pages/Disclaimer'
+import Home from './pages/Home'
+import Insights from './pages/Insights'
+import Resources from './pages/Resources'
 
 // Smooth, weighted scrolling for mouse wheels and trackpads (Lenis). It also
 // handles the jump to the top on a page change and the glide to #anchors.
@@ -38,12 +43,12 @@ function useSmoothScroll(pathname: string) {
 }
 
 // Adds .is-visible to every [data-reveal] element the first time it scrolls
-// into view. The motion itself is in index.css ("Motion").
+// into view, including ones added later (for example after a filter change).
+// The motion itself is in index.css ("Motion").
 function useReveal(pathname: string) {
   useEffect(() => {
-    const targets = document.querySelectorAll('[data-reveal]:not(.is-visible)')
     if (!('IntersectionObserver' in window)) {
-      targets.forEach((el) => el.classList.add('is-visible'))
+      document.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('is-visible'))
       return
     }
     const observer = new IntersectionObserver(
@@ -54,10 +59,18 @@ function useReveal(pathname: string) {
           observer.unobserve(entry.target)
         }
       },
-      { threshold: 0.15, rootMargin: '0px 0px -6% 0px' },
+      { threshold: 0.12, rootMargin: '0px 0px -6% 0px' },
     )
-    targets.forEach((el) => observer.observe(el))
-    return () => observer.disconnect()
+    const scan = () =>
+      document.querySelectorAll('[data-reveal]:not(.is-visible)').forEach((el) => observer.observe(el))
+    scan()
+    const main = document.getElementById('main')
+    const mutations = new MutationObserver(scan)
+    if (main) mutations.observe(main, { childList: true, subtree: true })
+    return () => {
+      observer.disconnect()
+      mutations.disconnect()
+    }
   }, [pathname])
 }
 
@@ -75,7 +88,12 @@ export default function App() {
       {/* The key restarts the page-in animation on every route change. */}
       <main id="main" key={pathname} className="page">
         <Routes>
-          <Route path="/" element={<About />} />
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/insights" element={<Insights />} />
+          <Route path="/insights/:slug" element={<Article />} />
+          <Route path="/resources" element={<Resources />} />
+          <Route path="/disclaimer" element={<Disclaimer />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

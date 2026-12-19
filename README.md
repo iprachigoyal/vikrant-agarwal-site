@@ -1,6 +1,6 @@
 # Vikrant Agarwal: personal site
 
-Two-page site (About and Contact) for Vikrant Agarwal, built with React, TypeScript, Vite and React Router.
+Personal site (Home, About Me, Trading Insights, Other Resources and Contact) for Vikrant Agarwal, built with React, TypeScript, Vite and React Router.
 
 ## Run it
 
@@ -13,19 +13,15 @@ npm run preview  # serve the build locally
 
 ## Editing content
 
-Everything about Vikrant lives in `src/data/site.ts`: name, role, headline, stats, bio, principles, social links, contact details and the footer disclaimer. Replace each `[BRACKETED]` value with the real one.
+Everything lives in `src/data/site.ts`: home headline, About text and principles, articles, resources, social links, contact details and the footer disclaimer.
 
-- **Social links**: set `url` on each entry. A tile with an empty `url` renders without a link.
-- **Scroll opening**: the pinned chart at the top of the About page is an image sequence in `public/media/chart-frames/`, set in `site.ts` under `story`. The text over it is the headline, intro and the four `principles`. `FLOW_PROMPTS.md` explains how to swap in a new clip.
-- **Accent colour**: change `--accent` in `src/index.css`.
-
-## Video clips
-
-Besides the scroll opening, the site can show short silent clips in two spots (About and the call-to-action). `FLOW_PROMPTS.md` has the Google Flow prompts, the export step and the settings to switch each one on. Files go in `public/media/`.
+- **Trading Insights**: add an entry to `insights`. `category` must be one of `insightCategories` (the filter pills). Put the article's paragraphs in `body`; while it is empty the article page says "coming soon". Each article gets its own page at `/insights/<slug>`.
+- **Other Resources**: add an entry to `resources` with `kind` of Books, Traders or Websites. Cards with a `url` link out; books without one show "Reading suggestion".
+- **Theme**: colours and fonts are the variables at the top of `src/index.css`. Fonts are Libre Caslon Text (headings), IBM Plex Sans (body) and IBM Plex Mono (small labels), loaded in `index.html`.
 
 ## Motion
 
-Scrolling is smoothed with [Lenis](https://lenis.darkroom.engineering/) (set up in `src/App.tsx`). The opening is scroll-driven: `ScrollStory` pins the stage and uses scroll position to pick the chart frame and the text panel. The rest is CSS, in the "Motion" block at the end of `src/index.css`: intro entrance, scroll reveal, hover touches and a reading-progress line. To make an element rise in on scroll, add `data-reveal` to it; put `stagger` on the parent to sequence its children. Everything is switched off for visitors who have "reduce motion" turned on.
+Scrolling is smoothed with [Lenis](https://lenis.darkroom.engineering/) (set up in `src/App.tsx`). The rest is CSS, in the "Motion" block at the end of `src/index.css`: page entrance, the hero trend line drawing itself, and cards rising in on scroll (`data-reveal`). Everything is switched off for visitors who have "reduce motion" turned on.
 
 ## Contact form
 
@@ -44,10 +40,10 @@ The form then POSTs `{ name, email, topic, message }` as JSON.
 ```
 src/
   data/site.ts          all content
-  components/           Header, Footer, ScrollStory, Clip, SocialLinks
-  lib/asset.ts          URL helper for /public files
-  pages/                About, Contact
-  index.css             design tokens and styles
+  components/           Header, Footer, PageHead, Filters, cards, HeroChart
+  lib/                  useTitle, useFilter
+  pages/                Home, About, Insights, Article, Resources, Contact
+  index.css             theme and styles
 ```
 
 ## Deploying
@@ -58,6 +54,6 @@ src/
 
 ## Compliance notes
 
-- The chart footage is generated and shows no real prices. Avoid adding live prices, tickers or performance numbers.
+- The home page chart is an illustration and shows no real prices. Avoid adding live prices, tickers or performance numbers.
 - Do not add return claims or testimonials that cannot be backed up.
 - Fill in the SEBI registration line in the footer (`legal.sebi`), or state that he is not SEBI registered.
