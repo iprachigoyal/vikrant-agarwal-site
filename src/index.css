@@ -312,31 +312,19 @@ a:hover .arrow,
   gap: 14px;
 }
 
-/* Monogram: a brown seal with a hairline inset. */
+/* Monogram: Vikrant's VA logo (src/assets/va-logo.svg). */
 .brand__mark {
-  display: grid;
-  place-items: center;
+  display: block;
+  flex: none;
   width: 46px;
   height: 46px;
-  --seal: var(--accent);
-  border-radius: 12px;
-  background: var(--seal);
-  box-shadow:
-    inset 0 0 0 3px var(--seal),
-    inset 0 0 0 4px rgb(246 242 234 / 0.28);
-  font-family: 'Fraunces', var(--font-display);
-  font-style: italic;
-  font-weight: 500;
-  font-size: 20px;
-  font-variation-settings: 'opsz' 72, 'SOFT' 100;
-  letter-spacing: -0.04em;
-  line-height: 1;
-  color: var(--bg);
-  transition: background 0.2s ease, box-shadow 0.2s ease;
+  border-radius: 11px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .brand:hover .brand__mark {
-  --seal: var(--accent-ink);
+  box-shadow: 0 4px 14px rgb(148 80 51 / 0.28);
+  transform: translateY(-1px);
 }
 
 .brand__name {
