@@ -25,9 +25,15 @@ export type Resource = {
   meta: string
   title: string
   summary: string
-  /** External link. Leave empty for books, or until the link is confirmed. */
+  /** External link. For books, the Amazon page (see `amazon` below). Leave
+   *  empty until the link is confirmed. */
   url: string
 }
+
+/** An Amazon India search for a book. Swap it for the book's own Amazon page
+ *  (amazon.in/dp/...) when you have it. */
+const amazon = (title: string, author: string) =>
+  `https://www.amazon.in/s?k=${encodeURIComponent(`${title} ${author}`).replace(/%20/g, '+')}&i=stripbooks`
 
 export const insightCategories = [
   'Trading psychology',
@@ -172,21 +178,21 @@ export const site = {
       meta: 'Jack D. Schwager',
       title: 'Market Wizards',
       summary: 'Interviews exploring the diversity of trading approaches and the role of discipline.',
-      url: '',
+      url: amazon('Market Wizards', 'Jack D. Schwager'),
     },
     {
       kind: 'Books',
       meta: 'Nicolas Darvas',
       title: 'How I Made $2,000,000 in the Stock Market',
       summary: 'A personal account of speculation, mistakes and the development of a method.',
-      url: '',
+      url: amazon('How I Made $2,000,000 in the Stock Market', 'Nicolas Darvas'),
     },
     {
       kind: 'Books',
       meta: 'Mark Minervini',
       title: 'Trade Like a Stock Market Wizard',
       summary: 'A study of momentum investing and disciplined stock selection.',
-      url: '',
+      url: amazon('Trade Like a Stock Market Wizard', 'Mark Minervini'),
     },
     {
       kind: 'Traders',
