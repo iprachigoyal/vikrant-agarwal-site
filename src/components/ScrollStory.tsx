@@ -51,7 +51,7 @@ export default function ScrollStory() {
     const cover = (img: HTMLImageElement) => {
       const portrait = canvas.height > canvas.width
       const scale = portrait
-        ? Math.max((canvas.width / sw) * 1.25, (canvas.height * 0.42) / sh)
+        ? (canvas.width / sw) * 1.4
         : Math.max(canvas.width / sw, canvas.height / sh)
       const w = sw * scale
       const h = sh * scale
@@ -130,7 +130,10 @@ export default function ScrollStory() {
 
     resize()
     loadAll()
-    window.addEventListener('resize', resize)
+    // Follow the canvas's own size: it changes with the window, and (with
+    // reduce motion on) with the height of the text laid over it.
+    const sizeObserver = new ResizeObserver(resize)
+    sizeObserver.observe(canvas)
     if (!reduceMotion) {
       onScroll()
       window.addEventListener('scroll', onScroll, { passive: true })
@@ -139,7 +142,7 @@ export default function ScrollStory() {
     return () => {
       cancelled = true
       cancelAnimationFrame(raf)
-      window.removeEventListener('resize', resize)
+      sizeObserver.disconnect()
       window.removeEventListener('scroll', onScroll)
     }
   }, [steps])

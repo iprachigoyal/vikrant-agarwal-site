@@ -1836,7 +1836,8 @@ code {
   }
 }
 
-/* Reduce motion: no pinning. The panels simply follow one another. */
+/* Reduce motion: nothing is pinned and nothing moves. The intro sits on a
+   still frame of the chart, with the four principles as a compact list. */
 @media (prefers-reduced-motion: reduce) {
   .story {
     height: auto !important;
@@ -1848,28 +1849,96 @@ code {
     height: auto;
   }
 
-  .story__shade {
-    background: rgb(28 24 19 / 0.86);
-  }
-
   .story__panels {
-    display: flex;
-    flex-direction: column;
-    gap: 72px;
-    padding-block: 72px 96px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 28px 32px;
+    align-content: start;
+    padding-block: clamp(64px, 9vw, 112px) clamp(56px, 7vw, 88px);
   }
 
   .story__panel {
     position: static;
+    justify-content: flex-start;
+    gap: 8px;
+    max-width: none;
+    padding-top: 18px;
+    border-top: 1px solid rgb(246 242 234 / 0.22);
     opacity: 1;
     transform: none;
     pointer-events: auto;
     transition: none;
   }
 
+  .story__panel--intro {
+    grid-column: 1 / -1;
+    gap: 24px;
+    max-width: 680px;
+    margin-bottom: clamp(24px, 4vw, 48px);
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .story__panel:not(.story__panel--intro) .display {
+    font-size: clamp(22px, 2.2vw, 28px);
+    line-height: 1.15;
+  }
+
+  .story__panel:not(.story__panel--intro) .lead {
+    font-size: 15px;
+  }
+
+  .story__count {
+    font-size: 11px;
+  }
+
+  .story__count span {
+    display: none;
+  }
+
   .story__dots,
   .story__hint {
     display: none;
+  }
+
+  .story__shade {
+    background:
+      linear-gradient(90deg, rgb(28 24 19 / 0.94) 0%, rgb(28 24 19 / 0.82) 45%, rgb(28 24 19 / 0.5) 100%),
+      linear-gradient(0deg, rgb(28 24 19 / 0.5), transparent 40%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (max-width: 900px) {
+  .story__panels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (max-width: 760px) {
+  /* The chart is drawn across the bottom (about 0.75 x the width tall), so
+     leave that much room under the text. */
+  .story__panels {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding-block: 48px 50vw;
+  }
+
+  .story__panel {
+    padding-block: 14px;
+  }
+
+  .story__panel--intro {
+    margin-bottom: 28px;
+  }
+
+  .story__shade {
+    background: linear-gradient(
+      180deg,
+      #1c1813 0%,
+      #1c1813 calc(100% - 80vw),
+      rgb(28 24 19 / 0.4) calc(100% - 50vw),
+      rgb(28 24 19 / 0.1) 100%
+    );
   }
 }
 
