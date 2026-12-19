@@ -986,6 +986,24 @@ a:hover .arrow,
   border-top: 1px solid var(--line-strong);
 }
 
+.prose div[data-youtube-video] {
+  margin-block: 28px;
+}
+
+.prose iframe {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.prose u {
+  text-underline-offset: 3px;
+}
+
 .prose img {
   max-width: 100%;
   height: auto;
@@ -1386,37 +1404,104 @@ a:hover .arrow,
   background: var(--surface);
 }
 
-.editor__body-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.editor__tabs {
-  display: flex;
-  gap: 6px;
-}
-
-.editor__tabs .chip {
-  min-height: 32px;
-  padding: 0 12px;
-  font-size: 13px;
-}
-
-.field textarea.editor__body {
-  min-height: 420px;
-  font-family: var(--font-mono);
-  font-size: 14px;
-  line-height: 1.7;
-}
-
-.editor__preview {
-  min-height: 420px;
-  padding: 24px 28px;
+/* Article editor: toolbar on top, the article below it, styled like the site. */
+.rich-editor {
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
   background: #fff;
+}
+
+.rich-editor:focus-within {
+  border-color: var(--ink);
+}
+
+.rich-editor__toolbar {
+  position: sticky;
+  top: var(--header-h, 0px);
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  padding: 8px;
+  border-bottom: 1px solid var(--line);
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--surface);
+}
+
+.rich-editor__group {
+  display: flex;
+  gap: 2px;
+  padding-right: 10px;
+  border-right: 1px solid var(--line);
+}
+
+.rich-editor__group:last-of-type {
+  padding-right: 0;
+  border-right: 0;
+}
+
+.rich-editor__tool {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 9px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  font: 500 13px/1 var(--font-body);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.rich-editor__tool:hover:not(:disabled) {
+  border-color: var(--line-strong);
+  background: #fff;
+}
+
+.rich-editor__tool[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: rgb(154 86 57 / 0.1);
+  color: var(--accent-ink);
+}
+
+.rich-editor__tool:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.rich-editor__content {
+  min-height: 420px;
+  max-height: 70vh;
+  padding: 24px 28px;
+  overflow-y: auto;
+  outline: none;
+}
+
+.rich-editor__content p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.rich-editor__content img.ProseMirror-selectednode,
+.rich-editor__content div[data-youtube-video].ProseMirror-selectednode {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.rich-editor + .form__note {
+  margin-top: 4px;
+}
+
+.rich-editor .form__error:empty {
+  display: none;
+}
+
+.rich-editor .form__error {
+  margin: 0;
+  padding: 8px 12px;
+  border-top: 1px solid var(--line);
 }
 
 .toggle {

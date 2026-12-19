@@ -39,8 +39,9 @@ Articles live in a free [Supabase](https://supabase.com) database. Vikrant signs
    select id from auth.users where email = 'vikrant@example.com';
    ```
    A signed-in account that is not on this list can see the admin page but cannot change anything; the database refuses it.
-6. **Password reset links:** *Authentication > URL Configuration*. Set *Site URL* to the live site address, and add `<site address>/admin` under *Redirect URLs*.
-7. **Connect the site:** *Project Settings > API*, copy the **Project URL** and the **anon / publishable key**. In GitHub open *Settings > Secrets and variables > Actions > Variables* and add:
+6. **Picture uploads:** in *SQL Editor*, paste all of `supabase/storage.sql` and run it. This creates the public `article-media` folder that only admins can upload to.
+7. **Password reset links:** *Authentication > URL Configuration*. Set *Site URL* to the live site address, and add `<site address>/admin` under *Redirect URLs*.
+8. **Connect the site:** *Project Settings > API*, copy the **Project URL** and the **anon / publishable key**. In GitHub open *Settings > Secrets and variables > Actions > Variables* and add:
    - `VITE_SUPABASE_URL` = the Project URL
    - `VITE_SUPABASE_ANON_KEY` = the anon / publishable key
 
@@ -50,7 +51,7 @@ The anon key is meant to be public: it is built into the site, and the rules in 
 
 ### Writing
 
-Articles are written in Markdown: `## Heading`, `**bold**`, `*italic*`, `- list`, `> quote`, `[link](https://...)`. The editor has a Preview tab. HTML pasted into an article is cleaned, so scripts never run.
+The editor works like a word processor. Its toolbar has headings, bold, italic, underline, strikethrough, lists, quotes, divider lines, links, pictures and YouTube videos, plus the usual shortcuts (Ctrl/⌘ + B, I, U). Pictures can be uploaded with the Picture button, or pasted or dragged straight into the article. They are stored in Supabase Storage (JPG, PNG, WebP or GIF, up to 5 MB each). Articles are saved as HTML; older ones written in Markdown are converted when opened. Everything is cleaned before it is shown, so pasted scripts never run, and YouTube is the only embed allowed.
 
 ### Free plan limits
 

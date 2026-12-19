@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
-import Markdown from '../../components/Markdown'
+import RichEditor from '../../components/RichEditor'
 import { insightCategories, type InsightCategory } from '../../data/site'
 import {
   createInsight,
@@ -35,7 +35,6 @@ export default function AdminEditor() {
   const [notice, setNotice] = useState<string>(
     (location.state as { notice?: string } | null)?.notice ?? '',
   )
-  const [tab, setTab] = useState<'write' | 'preview'>('write')
 
   const dirty = JSON.stringify(draft) !== JSON.stringify(saved)
 
@@ -176,53 +175,12 @@ export default function AdminEditor() {
           </div>
 
           <div className="field">
-            <div className="editor__body-head">
-              <label htmlFor="ed-body">Article</label>
-              <div className="editor__tabs" role="group" aria-label="Editor view">
-                <button
-                  type="button"
-                  className="chip"
-                  aria-pressed={tab === 'write'}
-                  onClick={() => setTab('write')}
-                >
-                  Write
-                </button>
-                <button
-                  type="button"
-                  className="chip"
-                  aria-pressed={tab === 'preview'}
-                  onClick={() => setTab('preview')}
-                >
-                  Preview
-                </button>
-              </div>
-            </div>
-            {tab === 'write' ? (
-              <>
-                <textarea
-                  id="ed-body"
-                  className="editor__body"
-                  data-lenis-prevent
-                  rows={20}
-                  value={draft.body}
-                  onChange={(e) => set('body', e.target.value)}
-                  placeholder="Write the article here. Leave a blank line between paragraphs."
-                />
-                <p className="form__note">
-                  Formatting: <code>## Heading</code>, <code>**bold**</code>, <code>*italic*</code>,{' '}
-                  <code>- list item</code>, <code>&gt; quote</code>,{' '}
-                  <code>[link text](https://example.com)</code>.
-                </p>
-              </>
-            ) : (
-              <div className="editor__preview">
-                {draft.body.trim() ? (
-                  <Markdown source={draft.body} />
-                ) : (
-                  <p className="admin-muted">Nothing to preview yet.</p>
-                )}
-              </div>
-            )}
+            <label htmlFor="ed-body">Article</label>
+            <RichEditor id="ed-body" value={draft.body} onChange={(html) => set('body', html)} />
+            <p className="form__note">
+              Select text and use the toolbar, or the usual shortcuts (Ctrl/⌘ + B, I, U). Paste or drag a
+              picture into the article to upload it.
+            </p>
           </div>
         </div>
 
