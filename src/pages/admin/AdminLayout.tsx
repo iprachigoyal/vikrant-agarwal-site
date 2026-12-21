@@ -77,7 +77,7 @@ function AdminTabs() {
         Articles
       </NavLink>
       <NavLink to="/admin/resources" className={onResources ? 'admin-tabs__link is-active' : 'admin-tabs__link'}>
-        Other resources
+        Books &amp; resources
       </NavLink>
     </nav>
   )

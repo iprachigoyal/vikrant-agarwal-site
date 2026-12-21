@@ -28,6 +28,8 @@ export type Resource = {
   /** External link. For books, the Amazon page (see `amazon` below). Leave
    *  empty until the link is confirmed. */
   url: string
+  /** Books only: cover picture address. Empty draws a lettered cover. */
+  cover?: string
 }
 
 /** An Amazon India search for a book. Swap it for the book's own Amazon page

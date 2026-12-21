@@ -1,8 +1,9 @@
 import Arrow from './Arrow'
 import type { Resource } from '../data/site'
+import { isAmazon } from '../lib/resources'
 
 export default function ResourceCard({ resource: r }: { resource: Resource }) {
-  const onAmazon = /(^|\.)amazon\./.test(hostOf(r.url))
+  const onAmazon = isAmazon(r.url)
   return (
     <article className="card" data-reveal>
       <p className="card__meta">
@@ -27,12 +28,4 @@ export default function ResourceCard({ resource: r }: { resource: Resource }) {
       )}
     </article>
   )
-}
-
-function hostOf(url: string) {
-  try {
-    return new URL(url).hostname
-  } catch {
-    return ''
-  }
 }

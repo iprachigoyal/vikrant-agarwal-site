@@ -10,6 +10,7 @@ import Contact from './pages/Contact'
 import Disclaimer from './pages/Disclaimer'
 import Home from './pages/Home'
 import Insights from './pages/Insights'
+import RecommendedReads from './pages/RecommendedReads'
 import Resources from './pages/Resources'
 
 // Smooth, weighted scrolling for mouse wheels and trackpads (Lenis). It also
@@ -100,6 +101,7 @@ export default function App() {
             <Route path="/about" element={<About />} />
             <Route path="/insights" element={<Insights />} />
             <Route path="/insights/:slug" element={<Article />} />
+            <Route path="/recommended-reads" element={<RecommendedReads />} />
             <Route path="/resources" element={<Resources />} />
             <Route path="/admin" element={<AdminLayout />}>
               <Route index element={<AdminList />} />

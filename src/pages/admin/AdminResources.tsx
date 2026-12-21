@@ -56,7 +56,7 @@ export default function AdminResources() {
   return (
     <section>
       <div className="section-head">
-        <h1 className="title">Other resources</h1>
+        <h1 className="title">Books &amp; resources</h1>
         <Link to="/admin/resources/new" className="btn btn--primary btn--sm">
           New resource
         </Link>
@@ -109,10 +109,19 @@ export default function AdminResources() {
                   </button>
                 </td>
                 <td>
-                  <Link to={`/admin/resources/edit/${row.id}`} className="admin-table__title">
-                    {row.title}
-                  </Link>
-                  {row.meta && <small className="admin-table__sub">{row.meta}</small>}
+                  <div className="admin-table__book">
+                    {row.kind === 'Books' && (
+                      <span className="admin-table__thumb" aria-hidden="true">
+                        {row.cover && <img src={row.cover} alt="" loading="lazy" />}
+                      </span>
+                    )}
+                    <div>
+                      <Link to={`/admin/resources/edit/${row.id}`} className="admin-table__title">
+                        {row.title}
+                      </Link>
+                      {row.meta && <small className="admin-table__sub">{row.meta}</small>}
+                    </div>
+                  </div>
                 </td>
                 <td>{row.kind}</td>
                 <td>

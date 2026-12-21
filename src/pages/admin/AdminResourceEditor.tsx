@@ -1,8 +1,11 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { ImageUp, LoaderCircle, X } from 'lucide-react'
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { resourceKinds, type ResourceKind } from '../../data/site'
+import { uploadImage } from '../../lib/media'
 import {
   amazonSearch,
+  isAmazon,
   createResource,
   deleteResource,
   getResource,
@@ -17,6 +20,7 @@ const empty: ResourceDraft = {
   meta: '',
   summary: '',
   url: '',
+  cover: '',
   position: 0,
   published: true,
 }
@@ -36,6 +40,8 @@ export default function AdminResourceEditor() {
   const [loading, setLoading] = useState(!isNew)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  const [uploading, setUploading] = useState(false)
+  const fileRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
     if (!id) return
@@ -45,8 +51,8 @@ export default function AdminResourceEditor() {
           setError('This resource was not found. It may have been deleted.')
           return
         }
-        const { kind, title, meta, summary, url, position, published } = row
-        setDraft({ kind, title, meta, summary, url, position, published })
+        const { kind, title, meta, summary, url, cover, position, published } = row
+        setDraft({ kind, title, meta, summary, url, cover, position, published })
       })
       .catch((err: Error) => setError(err.message))
       .finally(() => setLoading(false))
@@ -54,6 +60,21 @@ export default function AdminResourceEditor() {
 
   const set = <K extends keyof ResourceDraft>(key: K, value: ResourceDraft[K]) =>
     setDraft((d) => ({ ...d, [key]: value }))
+
+  async function onCoverFile(e: ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0]
+    e.target.value = ''
+    if (!file) return
+    setUploading(true)
+    setError('')
+    try {
+      set('cover', await uploadImage(file, 'covers'))
+    } catch (err) {
+      setError((err as Error).message)
+    } finally {
+      setUploading(false)
+    }
+  }
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -63,9 +84,15 @@ export default function AdminResourceEditor() {
       meta: draft.meta.trim(),
       summary: draft.summary.trim(),
       url: draft.url.trim(),
+      // Covers belong to books only.
+      cover: draft.kind === 'Books' ? draft.cover.trim() : '',
     }
     if (clean.url && !/^https?:\/\//i.test(clean.url)) {
       setError('The link must start with https://')
+      return
+    }
+    if (clean.cover && !/^https:\/\//i.test(clean.cover)) {
+      setError('The cover picture address must start with https://')
       return
     }
     setBusy(true)
@@ -87,7 +114,7 @@ export default function AdminResourceEditor() {
   }
 
   async function onDelete() {
-    if (!id || !window.confirm(`Delete "${draft.title}" from Other Resources? This cannot be undone.`)) return
+    if (!id || !window.confirm(`Delete "${draft.title}" from the site? This cannot be undone.`)) return
     setBusy(true)
     try {
       await deleteResource(id)
@@ -107,12 +134,12 @@ export default function AdminResourceEditor() {
       <div className="section-head">
         <div>
           <Link to="/admin/resources" className="back-link">
-            &larr; All resources
+            &larr; Books &amp; resources
           </Link>
-          <h1 className="title">{isNew ? 'New resource' : 'Edit resource'}</h1>
+          <h1 className="title">{isNew ? (draft.kind === 'Books' ? 'New book' : 'New resource') : draft.kind === 'Books' ? 'Edit book' : 'Edit resource'}</h1>
         </div>
         <div className="admin-bar__actions">
-          <button type="submit" className="btn btn--primary btn--sm" disabled={busy}>
+          <button type="submit" className="btn btn--primary btn--sm" disabled={busy || uploading}>
             {busy ? 'Saving…' : 'Save'}
           </button>
         </div>
@@ -159,19 +186,25 @@ export default function AdminResourceEditor() {
           </div>
 
           <div className="field">
-            <label htmlFor="rs-url">{draft.kind === 'Books' ? 'Amazon link' : 'Website link'}</label>
+            <label htmlFor="rs-url">{draft.kind === 'Books' ? 'Amazon affiliate link' : 'Website link'}</label>
             <input
               id="rs-url"
               type="url"
               inputMode="url"
               value={draft.url}
               onChange={(e) => set('url', e.target.value)}
-              placeholder={draft.kind === 'Books' ? 'https://www.amazon.in/dp/…' : 'https://…'}
+              placeholder={draft.kind === 'Books' ? 'https://amzn.to/… or https://www.amazon.in/dp/…?tag=…' : 'https://…'}
             />
             <small className="form__note">
               {draft.kind === 'Books'
-                ? 'Open the book on amazon.in and copy the address from the browser. '
+                ? 'In Amazon Associates, open the book and use the SiteStripe "Get link" bar at the top of the page, then paste the link here (a short amzn.to link or the full link with your tag). '
                 : 'Leave empty to show "Link coming soon". '}
+              {draft.kind === 'Books' && draft.url && !isAmazon(draft.url) && (
+                <strong>This does not look like an Amazon link. </strong>
+              )}
+              {draft.kind === 'Books' && draft.url && isAmazon(draft.url) && !/amzn\.|[?&]tag=/.test(draft.url) && (
+                <strong>This link has no affiliate tag, so purchases will not be credited. </strong>
+              )}
               {draft.kind === 'Books' && (
                 <button
                   type="button"
@@ -187,6 +220,58 @@ export default function AdminResourceEditor() {
         </div>
 
         <aside className="editor__side">
+          {draft.kind === 'Books' && (
+            <div className="field cover-field">
+              <span className="cover-field__label">Cover picture</span>
+              <div className="cover-field__preview">
+                {draft.cover ? (
+                  <img src={draft.cover} alt="Cover preview" />
+                ) : (
+                  <span>
+                    No cover yet.
+                    <br />
+                    The site shows a plain lettered cover.
+                  </span>
+                )}
+              </div>
+              <div className="cover-field__actions">
+                <button
+                  type="button"
+                  className="btn btn--ghost btn--sm"
+                  onClick={() => fileRef.current?.click()}
+                  disabled={uploading}
+                >
+                  {uploading ? <LoaderCircle size={16} className="spin" aria-hidden="true" /> : <ImageUp size={16} aria-hidden="true" />}
+                  {uploading ? 'Uploading…' : draft.cover ? 'Replace' : 'Upload cover'}
+                </button>
+                {draft.cover && (
+                  <button type="button" className="link-button" onClick={() => set('cover', '')}>
+                    <X size={14} aria-hidden="true" /> Remove
+                  </button>
+                )}
+              </div>
+              <input
+                ref={fileRef}
+                type="file"
+                accept="image/jpeg,image/png,image/webp,image/gif"
+                hidden
+                onChange={onCoverFile}
+              />
+              <label htmlFor="rs-cover" className="cover-field__sub">
+                Or paste a picture address
+              </label>
+              <input
+                id="rs-cover"
+                type="url"
+                inputMode="url"
+                value={draft.cover}
+                onChange={(e) => set('cover', e.target.value)}
+                placeholder="https://…"
+              />
+              <small className="form__note">JPG, PNG or WebP, up to 5 MB. A tall picture (2:3) looks best.</small>
+            </div>
+          )}
+
           <label className="toggle">
             <input
               type="checkbox"

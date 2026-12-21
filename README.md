@@ -60,6 +60,7 @@ Every change to the database lives in `supabase/migrations/` as a numbered SQL f
 - `20261219120000_blog.sql`: the `insights` and `admins` tables, access rules and the six sample articles.
 - `20261219120100_article_media.sql`: the public `article-media` picture folder that only admins can upload to.
 - `20261219120200_resources.sql`: the `resources` table with the current books, traders and websites. Until it has run, the site shows the list in `src/data/site.ts`.
+- `20261221120000_book_covers.sql`: a cover picture for each book on Recommended Reads.
 
 The "Database migrations" workflow (`.github/workflows/db-migrate.yml`) uses the Supabase CLI to apply any file the project has not had yet, and Supabase records which ones have run, so each runs once. If the two secrets are missing the workflow skips with a warning instead of failing.
 
@@ -71,9 +72,14 @@ npx supabase migration new add_something   # creates supabase/migrations/<timest
 
 Write the SQL in it, commit, and merge to `main`. The files are written so they are safe to run again, so they can also be pasted into the dashboard's *SQL Editor* by hand if needed.
 
-### Other Resources
+### Recommended Reads and Other Resources
 
-In the admin, the *Other resources* tab lists every book, trader and website. Each can be edited, moved up or down, hidden (without deleting) or deleted. For a book, paste its Amazon page (open it on amazon.in and copy the address); if you do not have it yet, the editor can fill in an Amazon search for the title instead.
+Books appear on the *Recommended Reads* page (`/recommended-reads`) as a shelf of covers, each with a "Buy on Amazon" button. Traders and websites appear on *Other Resources*. Both come from the same list. In the admin, the *Books & resources* tab lists everything. Each item can be edited, moved up or down, hidden (without deleting it) or deleted. Choose the type "Books" to put an item on Recommended Reads.
+
+For a book:
+
+- **Cover picture:** upload it with *Upload cover*, or paste a picture address. A tall 2:3 picture looks best. Without one, the site draws a plain lettered cover.
+- **Amazon affiliate link:** in Amazon Associates, open the book on amazon.in and use the SiteStripe "Get link" bar at the top of the page. Paste the short `amzn.to` link or the full link with your `tag=`. The editor warns if an Amazon link has no affiliate tag. Buttons are marked `rel="sponsored"`, and the page shows the Amazon Associates disclosure that the programme requires.
 
 ### Writing
 
@@ -102,7 +108,7 @@ src/
   data/site.ts          all content
   components/           Header, Footer, ScrollStory, HeroChart, PageHead, Filters, cards
   lib/                  supabase, insights (data + admin actions), auth, useTitle, useFilter, asset
-  pages/                Home, About, Insights, Article, Resources, Disclaimer, Contact
+  pages/                Home, About, Insights, Article, RecommendedReads, Resources, Disclaimer, Contact
   pages/admin/          sign-in, article list, editor (loaded only on /admin)
   index.css             theme and styles
 supabase/

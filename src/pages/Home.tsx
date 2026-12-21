@@ -65,9 +65,14 @@ export default function Home() {
             <h2 className="title">Good ideas are worth sharing.</h2>
             <p className="cta__text">Books, traders and resources for the curious market student.</p>
           </div>
-          <Link to="/resources" className="btn btn--ghost">
-            Explore resources <Arrow />
-          </Link>
+          <div className="btn-row">
+            <Link to="/recommended-reads" className="btn btn--primary">
+              Recommended reads <Arrow />
+            </Link>
+            <Link to="/resources" className="btn btn--ghost">
+              Other resources <Arrow />
+            </Link>
+          </div>
         </div>
       </section>
     </>

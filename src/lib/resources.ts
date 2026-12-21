@@ -7,6 +7,7 @@ import { supabase } from './supabase'
 
 export type ResourceRow = Resource & {
   id: string
+  cover: string
   position: number
   published: boolean
   updatedAt: string
@@ -18,15 +19,24 @@ export type ResourceDraft = {
   meta: string
   summary: string
   url: string
+  /** Books only: cover picture address, or empty. */
+  cover: string
   position: number
   published: boolean
 }
 
-type DbRow = Omit<ResourceRow, 'updatedAt'> & { updated_at: string }
+type DbRow = Omit<ResourceRow, 'updatedAt' | 'cover'> & { updated_at: string; cover_url: string }
 
-const COLUMNS = 'id, kind, title, meta, summary, url, position, published, updated_at'
+const COLUMNS = 'id, kind, title, meta, summary, url, cover_url, position, published, updated_at'
 
-const fromDb = ({ updated_at, ...r }: DbRow): ResourceRow => ({ ...r, updatedAt: updated_at })
+const fromDb = ({ updated_at, cover_url, ...r }: DbRow): ResourceRow => ({
+  ...r,
+  cover: cover_url,
+  updatedAt: updated_at,
+})
+
+const toDb = ({ cover, ...d }: Partial<ResourceDraft>) =>
+  cover === undefined ? d : { ...d, cover_url: cover }
 
 // Postgres reports a missing table as 42P01; PostgREST as PGRST205.
 const tableMissing = (code?: string) => code === '42P01' || code === 'PGRST205'
@@ -73,8 +83,12 @@ function explain(error: { message: string; code?: string } | null): never | void
   if (tableMissing(error.code)) {
     throw new Error('The resources list is not set up yet. Run the database migrations (see the README).')
   }
+  // 42703: a column is missing, i.e. the book covers migration has not run yet.
+  if (error.code === '42703') {
+    throw new Error('Book covers are not set up yet. Run the database migrations (see the README).')
+  }
   if (error.code === '42501') throw new Error('This account is not allowed to make changes.')
-  if (error.code === '23514') throw new Error('Check the link: it must start with https://')
+  if (error.code === '23514') throw new Error('Check the links: they must start with https://')
   throw new Error(error.message)
 }
 
@@ -95,7 +109,7 @@ export async function getResource(id: string): Promise<ResourceRow | null> {
 }
 
 export async function createResource(draft: ResourceDraft): Promise<ResourceRow> {
-  const { data, error } = await db().from('resources').insert(draft).select(COLUMNS).single()
+  const { data, error } = await db().from('resources').insert(toDb(draft)).select(COLUMNS).single()
   explain(error)
   return fromDb(data as DbRow)
 }
@@ -103,7 +117,7 @@ export async function createResource(draft: ResourceDraft): Promise<ResourceRow>
 export async function updateResource(id: string, draft: Partial<ResourceDraft>): Promise<ResourceRow> {
   const { data, error } = await db()
     .from('resources')
-    .update(draft)
+    .update(toDb(draft))
     .eq('id', id)
     .select(COLUMNS)
     .single()
@@ -115,6 +129,15 @@ export async function deleteResource(id: string): Promise<void> {
   const { error, count } = await db().from('resources').delete({ count: 'exact' }).eq('id', id)
   explain(error)
   if (count === 0) throw new Error('Nothing was deleted. This account may not be allowed to make changes.')
+}
+
+/** True for Amazon pages and amzn.to / amzn.in short links (Associates links). */
+export function isAmazon(url: string) {
+  try {
+    return /(^|\.)(amazon\.[a-z.]+|amzn\.(to|in|eu))$/.test(new URL(url).hostname)
+  } catch {
+    return false
+  }
 }
 
 /** An Amazon India search for a book, for when you do not have its exact page yet. */
