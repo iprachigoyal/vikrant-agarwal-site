@@ -1,4 +1,6 @@
+import type { CSSProperties } from 'react'
 import { site } from '../data/site'
+import SocialIcon, { brandColor } from './SocialIcon'
 
 const Arrow = () => (
   <svg
@@ -22,7 +24,16 @@ export default function SocialLinks() {
     <ul className="social-list stagger">
       {linked.map((s) => (
         <li key={s.name} data-reveal>
-          <a className="social" href={s.url} target="_blank" rel="noopener noreferrer">
+          <a
+            className="social"
+            href={s.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ '--brand': brandColor[s.icon] } as CSSProperties}
+          >
+            <span className="social__icon">
+              <SocialIcon name={s.icon} />
+            </span>
             <span className="social__name">{s.name}</span>
             <span className="social__handle">{s.handle}</span>
             <Arrow />

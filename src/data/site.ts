@@ -1,8 +1,12 @@
 // All of Vikrant's content lives here. Pages read from this file, so content
 // edits never need to touch the components. Replace any [BRACKETED] value.
 
+import type { SocialIconName } from '../components/SocialIcon'
+
 export type Social = {
   name: string
+  /** Which brand mark to show (see components/SocialIcon.tsx). */
+  icon: SocialIconName
   handle: string
   /** Full profile URL. Leave empty until confirmed: the tile shows without a link. */
   url: string
@@ -234,13 +238,13 @@ export const site = {
   ] satisfies Resource[],
 
   socials: [
-    { name: 'Telegram', handle: '@VikrantAgarwal', url: 'https://t.me/VikrantAgarwal' },
-    { name: 'Telegram channel', handle: '@StonkMarket', url: 'https://t.me/StonkMarket' },
-    { name: 'X (Twitter)', handle: '@vikrantagarwal_', url: 'https://x.com/vikrantagarwal_' },
+    { name: 'Telegram', icon: 'telegram', handle: '@VikrantAgarwal', url: 'https://t.me/VikrantAgarwal' },
+    { name: 'Telegram channel', icon: 'telegram', handle: '@StonkMarket', url: 'https://t.me/StonkMarket' },
+    { name: 'X (Twitter)', icon: 'x', handle: '@vikrantagarwal_', url: 'https://x.com/vikrantagarwal_' },
     // Shown once a link is filled in.
-    { name: 'Instagram', handle: '[@HANDLE]', url: '' },
-    { name: 'YouTube', handle: '[@CHANNEL]', url: '' },
-    { name: 'LinkedIn', handle: '[PROFILE URL]', url: '' },
+    { name: 'Instagram', icon: 'instagram', handle: '[@HANDLE]', url: '' },
+    { name: 'YouTube', icon: 'youtube', handle: '[@CHANNEL]', url: '' },
+    { name: 'LinkedIn', icon: 'linkedin', handle: '[PROFILE URL]', url: '' },
   ] satisfies Social[],
 
   contact: {

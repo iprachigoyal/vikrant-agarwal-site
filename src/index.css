@@ -1241,8 +1241,34 @@ a.book__cover:hover {
   display: flex;
   align-items: center;
   gap: 16px;
-  min-height: 60px;
+  min-height: 68px;
   border-bottom: 1px solid var(--line-strong);
+}
+
+.social__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+/* On hover the tile takes the network's own colour. */
+.social:hover .social__icon,
+.social:focus-visible .social__icon {
+  border-color: var(--brand, var(--accent));
+  background: var(--brand, var(--accent));
+  color: #fff;
+  transform: translateY(-1px);
 }
 
 .social__name {
@@ -1264,6 +1290,25 @@ a.book__cover:hover {
 .social[href]:hover .social__name,
 .social[href]:hover .social__arrow {
   color: var(--accent);
+}
+
+@media (max-width: 520px) {
+  .social {
+    gap: 12px;
+  }
+
+  .social__name {
+    font-size: 17px;
+    white-space: nowrap;
+  }
+
+  .social__handle {
+    overflow: hidden;
+    min-width: 0;
+    font-size: 13px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 }
 
 .form {
