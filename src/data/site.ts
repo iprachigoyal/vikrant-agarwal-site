@@ -235,6 +235,7 @@ export const site = {
 
   socials: [
     { name: 'Telegram', handle: '@VikrantAgarwal', url: 'https://t.me/VikrantAgarwal' },
+    { name: 'Telegram channel', handle: '@StonkMarket', url: 'https://t.me/StonkMarket' },
     { name: 'X (Twitter)', handle: '@vikrantagarwal_', url: 'https://x.com/vikrantagarwal_' },
     // Shown once a link is filled in.
     { name: 'Instagram', handle: '[@HANDLE]', url: '' },
