@@ -234,9 +234,11 @@ export const site = {
   ] satisfies Resource[],
 
   socials: [
+    { name: 'Telegram', handle: '@VikrantAgarwal', url: 'https://t.me/VikrantAgarwal' },
+    { name: 'X (Twitter)', handle: '@vikrantagarwal_', url: 'https://x.com/vikrantagarwal_' },
+    // Shown once a link is filled in.
     { name: 'Instagram', handle: '[@HANDLE]', url: '' },
     { name: 'YouTube', handle: '[@CHANNEL]', url: '' },
-    { name: 'X (Twitter)', handle: '[@HANDLE]', url: '' },
     { name: 'LinkedIn', handle: '[PROFILE URL]', url: '' },
   ] satisfies Social[],
 
