@@ -1,8 +1,12 @@
 // All of Vikrant's content lives here. Pages read from this file, so content
 // edits never need to touch the components. Replace any [BRACKETED] value.
 
+import type { SocialIconName } from '../components/SocialIcon'
+
 export type Social = {
   name: string
+  /** Which brand mark to show (see components/SocialIcon.tsx). */
+  icon: SocialIconName
   handle: string
   /** Full profile URL. Leave empty until confirmed: the tile shows without a link. */
   url: string
@@ -25,9 +29,17 @@ export type Resource = {
   meta: string
   title: string
   summary: string
-  /** External link. Leave empty for books, or until the link is confirmed. */
+  /** External link. For books, the Amazon page (see `amazon` below). Leave
+   *  empty until the link is confirmed. */
   url: string
+  /** Books only: cover picture address. Empty draws a lettered cover. */
+  cover?: string
 }
+
+/** An Amazon India search for a book. Swap it for the book's own Amazon page
+ *  (amazon.in/dp/...) when you have it. */
+const amazon = (title: string, author: string) =>
+  `https://www.amazon.in/s?k=${encodeURIComponent(`${title} ${author}`).replace(/%20/g, '+')}&i=stripbooks`
 
 export const insightCategories = [
   'Trading psychology',
@@ -172,21 +184,21 @@ export const site = {
       meta: 'Jack D. Schwager',
       title: 'Market Wizards',
       summary: 'Interviews exploring the diversity of trading approaches and the role of discipline.',
-      url: '',
+      url: amazon('Market Wizards', 'Jack D. Schwager'),
     },
     {
       kind: 'Books',
       meta: 'Nicolas Darvas',
       title: 'How I Made $2,000,000 in the Stock Market',
       summary: 'A personal account of speculation, mistakes and the development of a method.',
-      url: '',
+      url: amazon('How I Made $2,000,000 in the Stock Market', 'Nicolas Darvas'),
     },
     {
       kind: 'Books',
       meta: 'Mark Minervini',
       title: 'Trade Like a Stock Market Wizard',
       summary: 'A study of momentum investing and disciplined stock selection.',
-      url: '',
+      url: amazon('Trade Like a Stock Market Wizard', 'Mark Minervini'),
     },
     {
       kind: 'Traders',
@@ -226,10 +238,13 @@ export const site = {
   ] satisfies Resource[],
 
   socials: [
-    { name: 'Instagram', handle: '[@HANDLE]', url: '' },
-    { name: 'YouTube', handle: '[@CHANNEL]', url: '' },
-    { name: 'X (Twitter)', handle: '[@HANDLE]', url: '' },
-    { name: 'LinkedIn', handle: '[PROFILE URL]', url: '' },
+    { name: 'Telegram', icon: 'telegram', handle: '@VikrantAgarwal', url: 'https://t.me/VikrantAgarwal' },
+    { name: 'Telegram channel', icon: 'telegram', handle: '@StonkMarket', url: 'https://t.me/StonkMarket' },
+    { name: 'X (Twitter)', icon: 'x', handle: '@vikrantagarwal_', url: 'https://x.com/vikrantagarwal_' },
+    // Shown once a link is filled in.
+    { name: 'Instagram', icon: 'instagram', handle: '[@HANDLE]', url: '' },
+    { name: 'YouTube', icon: 'youtube', handle: '[@CHANNEL]', url: '' },
+    { name: 'LinkedIn', icon: 'linkedin', handle: '[PROFILE URL]', url: '' },
   ] satisfies Social[],
 
   contact: {

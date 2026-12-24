@@ -10,6 +10,7 @@ import Contact from './pages/Contact'
 import Disclaimer from './pages/Disclaimer'
 import Home from './pages/Home'
 import Insights from './pages/Insights'
+import RecommendedReads from './pages/RecommendedReads'
 import Resources from './pages/Resources'
 
 // Smooth, weighted scrolling for mouse wheels and trackpads (Lenis). It also
@@ -78,6 +79,8 @@ function useReveal(pathname: string) {
 const AdminLayout = lazy(() => import('./pages/admin/AdminLayout'))
 const AdminList = lazy(() => import('./pages/admin/AdminList'))
 const AdminEditor = lazy(() => import('./pages/admin/AdminEditor'))
+const AdminResources = lazy(() => import('./pages/admin/AdminResources'))
+const AdminResourceEditor = lazy(() => import('./pages/admin/AdminResourceEditor'))
 
 export default function App() {
   const { pathname } = useLocation()
@@ -98,11 +101,15 @@ export default function App() {
             <Route path="/about" element={<About />} />
             <Route path="/insights" element={<Insights />} />
             <Route path="/insights/:slug" element={<Article />} />
+            <Route path="/recommended-reads" element={<RecommendedReads />} />
             <Route path="/resources" element={<Resources />} />
             <Route path="/admin" element={<AdminLayout />}>
               <Route index element={<AdminList />} />
               <Route path="new" element={<AdminEditor />} />
               <Route path="edit/:id" element={<AdminEditor />} />
+              <Route path="resources" element={<AdminResources />} />
+              <Route path="resources/new" element={<AdminResourceEditor />} />
+              <Route path="resources/edit/:id" element={<AdminResourceEditor />} />
             </Route>
             <Route path="/disclaimer" element={<Disclaimer />} />
             <Route path="/contact" element={<Contact />} />

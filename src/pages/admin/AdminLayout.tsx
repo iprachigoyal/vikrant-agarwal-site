@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent, type MouseEvent } from 'react'
-import { Link, Outlet } from 'react-router-dom'
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import {
   sendPasswordReset,
   signIn,
@@ -50,7 +50,10 @@ export default function AdminLayout() {
         </div>
       </div>
       {auth.status === 'admin' ? (
-        <Outlet />
+        <>
+          <AdminTabs />
+          <Outlet />
+        </>
       ) : (
         <div className="admin-card">
           <h1 className="title">No admin access</h1>
@@ -61,6 +64,22 @@ export default function AdminLayout() {
         </div>
       )}
     </div>
+  )
+}
+
+// Switch between the two things the admin manages.
+function AdminTabs() {
+  const { pathname } = useLocation()
+  const onResources = pathname.startsWith('/admin/resources')
+  return (
+    <nav className="admin-tabs" aria-label="Admin sections">
+      <NavLink to="/admin" className={onResources ? 'admin-tabs__link' : 'admin-tabs__link is-active'} end>
+        Articles
+      </NavLink>
+      <NavLink to="/admin/resources" className={onResources ? 'admin-tabs__link is-active' : 'admin-tabs__link'}>
+        Books &amp; resources
+      </NavLink>
+    </nav>
   )
 }
 

@@ -7,6 +7,7 @@ const links = [
   { to: '/', label: 'Home', end: true },
   { to: '/about', label: 'About Me' },
   { to: '/insights', label: 'Trading Insights' },
+  { to: '/recommended-reads', label: 'Recommended Reads' },
   { to: '/resources', label: 'Other Resources' },
 ]
 
